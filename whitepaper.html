@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitepaper | Blockvyn</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+.grid-bg {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A855F7; }
+.purple-glow { background: radial-gradient(circle at center, rgba(168,85,247,0.12) 0%, transparent 70%); }
+
+/* Whitepaper typography */
+.wp-content h2 {
+    font-size: 1.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    scroll-margin-top: 100px;
+}
+.wp-content h2:first-child { margin-top: 0; }
+.wp-content h2 .num {
+    color: #A855F7;
+    font-family: 'Space Mono', monospace;
+    margin-right: 0.75rem;
+}
+.wp-content h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: #fff;
+}
+.wp-content p, .wp-content li {
+    color: #C0C0C0;
+    line-height: 1.7;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+.wp-content ul { padding-left: 1.5rem; list-style: none; }
+.wp-content ul li::before {
+    content: "▸";
+    color: #A855F7;
+    margin-right: 0.75rem;
+    margin-left: -1.25rem;
+}
+.wp-content strong { color: #fff; font-weight: 600; }
+.wp-content code {
+    background: rgba(168,85,247,0.1);
+    color: #A855F7;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.85em;
+}
+.toc-link.active {
+    color: #A855F7;
+    border-left-color: #A855F7;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease-out; }
+</style>
+</head>
+<body class="bg-[#050505] text-[#EAEAEA] font-['Space_Mono'] antialiased min-h-screen relative">
+
+<!-- Background -->
+<div class="fixed inset-0 -z-10 pointer-events-none">
+    <div class="absolute top-0 left-1/3 w-[700px] h-[700px] purple-glow rounded-full blur-2xl"></div>
+    <div class="absolute bottom-0 right-1/3 w-[500px] h-[500px] purple-glow rounded-full blur-2xl"></div>
+</div>
+<div class="fixed inset-0 z-0 pointer-events-none grid-bg"></div>
+
+<!-- TOP NAV -->
+<nav class="relative z-20 border-b border-white/10 bg-[#050505]/80 backdrop-blur-md sticky top-0">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <img src="logo.png" alt="Blockvyn" class="w-9 h-9 object-contain group-hover:rotate-12 transition-transform duration-500 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]">
+            <span class="tracking-tight text-lg uppercase font-sans font-semibold">Blockvyn</span>
+            <span class="hidden md:inline text-gray-600 mx-2">/</span>
+            <span class="hidden md:inline text-xs uppercase tracking-widest text-[#A855F7] font-sans">Whitepaper v1.0</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <button onclick="window.print()" class="text-xs border border-white/20 px-3 py-2 rounded-full hover:bg-white hover:text-black transition-colors font-sans uppercase flex items-center gap-1">
+                <iconify-icon icon="solar:printer-linear"></iconify-icon>
+                <span class="hidden md:inline">Print / PDF</span>
+            </button>
+            <a href="index.html" class="text-xs border border-white/20 px-3 py-2 rounded-full hover:bg-white hover:text-black transition-colors font-sans uppercase flex items-center gap-1">
+                <iconify-icon icon="solar:home-linear"></iconify-icon>
+                <span class="hidden md:inline">Home</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 py-16 md:py-24 fade-up">
+    <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#A855F7]/30 bg-[#A855F7]/5 mb-6">
+            <span class="w-2 h-2 bg-[#A855F7] rounded-full animate-pulse"></span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#A855F7] font-sans font-semibold">Whitepaper · Version 1.0 · May 2026</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl uppercase tracking-tight font-sans font-semibold leading-none mb-6">
+            The <span class="text-[#A855F7]">Blockvyn</span><br>Protocol
+        </h1>
+        <p class="text-base md:text-lg text-gray-400 max-w-3xl mx-auto font-sans leading-relaxed">
+            AI-Native Web3 Engineering — A trust layer for autonomous agents and smart contracts that ship to mainnet.
+        </p>
+    </div>
+
+    <!-- Quick info -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12 max-w-3xl mx-auto">
+        <div class="bg-[#0A0A0A] border border-white/10 rounded-sm p-4 text-center">
+            <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1 font-sans">Version</div>
+            <div class="text-sm font-semibold font-mono">1.0.0</div>
+        </div>
+        <div class="bg-[#0A0A0A] border border-white/10 rounded-sm p-4 text-center">
+            <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1 font-sans">Date</div>
+            <div class="text-sm font-semibold font-mono">May 2026</div>
+        </div>
+        <div class="bg-[#0A0A0A] border border-white/10 rounded-sm p-4 text-center">
+            <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1 font-sans">Pages</div>
+            <div class="text-sm font-semibold font-mono">10 sections</div>
+        </div>
+        <div class="bg-[#0A0A0A] border border-white/10 rounded-sm p-4 text-center">
+            <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-1 font-sans">Status</div>
+            <div class="text-sm font-semibold text-[#A855F7] font-mono">Pre-Launch</div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 pb-16 grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+    <!-- TOC SIDEBAR -->
+    <aside class="lg:col-span-1">
+        <div class="sticky top-24 bg-[#0A0A0A] border border-white/10 rounded-sm p-5">
+            <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-4 font-sans">Table of Contents</div>
+            <nav id="toc" class="space-y-1 text-xs">
+                <a href="#abstract" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">01 · Abstract</a>
+                <a href="#problem" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">02 · The Problem</a>
+                <a href="#solution" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">03 · Our Solution</a>
+                <a href="#architecture" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">04 · Architecture</a>
+                <a href="#services" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">05 · Core Services</a>
+                <a href="#tokenomics" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">06 · Tokenomics</a>
+                <a href="#roadmap" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">07 · Roadmap</a>
+                <a href="#team" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">08 · Team</a>
+                <a href="#risks" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">09 · Risks &amp; Disclaimers</a>
+                <a href="#conclusion" class="toc-link block py-2 pl-3 border-l-2 border-white/10 hover:text-[#A855F7] hover:border-[#A855F7]/50 transition-colors font-sans">10 · Conclusion</a>
+            </nav>
+            <div class="mt-5 pt-5 border-t border-white/10">
+                <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-sans">Quick Links</div>
+                <a href="index.html#launch" class="flex items-center gap-2 text-xs hover:text-[#A855F7] py-1 font-sans">
+                    <iconify-icon icon="solar:rocket-linear"></iconify-icon>
+                    Launch Info
+                </a>
+                <a href="login.html" class="flex items-center gap-2 text-xs hover:text-[#A855F7] py-1 font-sans">
+                    <iconify-icon icon="solar:login-2-linear"></iconify-icon>
+                    Login
+                </a>
+                <a href="https://x.com/blockvyn" target="_blank" class="flex items-center gap-2 text-xs hover:text-[#A855F7] py-1 font-sans">
+                    <iconify-icon icon="simple-icons:x"></iconify-icon>
+                    @blockvyn on X
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <article class="lg:col-span-3 bg-[#0A0A0A] border border-white/10 rounded-sm p-6 md:p-12 wp-content fade-up">
+
+        <h2 id="abstract"><span class="num">01</span>Abstract</h2>
+        <p>
+            <strong>Blockvyn</strong> is an AI-Native Web3 engineering protocol that delivers a complete trust layer for autonomous agents and smart contract systems. As the convergence of artificial intelligence and decentralized finance accelerates in 2026, the gap between <em>"AI that promises"</em> and <em>"AI that ships to mainnet"</em> has become the defining bottleneck of the cycle.
+        </p>
+        <p>
+            Blockvyn bridges this gap with three primitives: (1) a one-click agent launch platform with cryptographic legitimacy certificates, (2) a battle-tested smart contract engineering service stack, and (3) on-chain intelligence infrastructure that makes autonomous systems verifiable, auditable, and production-grade.
+        </p>
+        <p>
+            This whitepaper outlines the protocol's architecture, the BVYN token economics, and a 4-phase roadmap targeting Token Generation Event (TGE) on <strong>29 May 2026 at 5:00 PM UTC</strong>.
+        </p>
+
+        <h2 id="problem"><span class="num">02</span>The Problem</h2>
+        <p>The AI × Web3 narrative has produced thousands of speculative tokens but very few production-grade systems. Specifically:</p>
+        <ul>
+            <li><strong>Legitimacy void.</strong> AI agents launched on-chain have no standard verification mechanism. Anyone can claim an agent is "autonomous" or "verified" with zero proof.</li>
+            <li><strong>Engineering scarcity.</strong> Talent that understands both LLMs and EVM/Solana-level smart contract development is rare. Most teams ship one or the other, not both.</li>
+            <li><strong>Audit bottleneck.</strong> Smart contract audits cost <code>$20K–$500K</code> and take weeks. AI agent code is rarely audited at all — yet agents control funds, treasuries, and governance.</li>
+            <li><strong>Fragmented tooling.</strong> Builders piece together LangChain, custom RPCs, Subgraphs, monitoring, oracle feeds. There is no unified production stack.</li>
+            <li><strong>Trust collapse.</strong> Rug pulls, hacks, and ghost-team launches have eroded user trust to the point where new projects cannot be evaluated objectively.</li>
+        </ul>
+
+        <h2 id="solution"><span class="num">03</span>Our Solution</h2>
+        <p>Blockvyn solves the legitimacy gap with three product layers:</p>
+
+        <h3>1. Agent Studio</h3>
+        <p>A no-code launch dashboard where any builder can configure an autonomous AI agent — choosing LLM, target chain, capabilities, trigger mode, and personality — and instantly receive a Blockvyn-signed <strong>Agent ID</strong> (<code>AGT-XXXX-XXXX-XXXX</code>) and verification hash on registration.</p>
+
+        <h3>2. Engineering-as-a-Service</h3>
+        <p>A senior-only delivery team covering Solidity, Rust, Move, frontend, audit, and AI integration. Every project is delivered with a Blockvyn Certificate of Legitimacy traceable to its verification ID.</p>
+
+        <h3>3. Trust Registry</h3>
+        <p>An on-chain registry (deploying post-TGE) where every agent and every contract carries a verifiable BVYN signature. Anyone can verify a project's legitimacy by querying its <code>BVN-XXXX-XXXX-XXXX</code> hash against the registry.</p>
+
+        <h2 id="architecture"><span class="num">04</span>Architecture</h2>
+        <p>The protocol consists of four primary components:</p>
+
+        <h3>Off-Chain Layer</h3>
+        <ul>
+            <li><strong>Agent Runtime</strong> — sandboxed LLM execution with capability-scoped permissions. Supports GPT-4 Turbo, Claude Opus 4, Claude Sonnet 4, Llama 3.3 70B, Gemini 2.0, DeepSeek V3, and custom self-hosted models.</li>
+            <li><strong>Verification Engine</strong> — generates cryptographic IDs and signs project metadata with the Blockvyn private key.</li>
+            <li><strong>Operator Dashboard</strong> — client interface for project submission, status tracking, and certificate management.</li>
+        </ul>
+
+        <h3>On-Chain Layer</h3>
+        <ul>
+            <li><strong>BVYN Token Contract</strong> — utility &amp; governance token (ERC-20 / SPL standard).</li>
+            <li><strong>Trust Registry Contract</strong> — immutable mapping of <code>verification_id → metadata_hash</code>.</li>
+            <li><strong>Agent Registry Contract</strong> — public lookup for all Blockvyn-launched agents.</li>
+            <li><strong>Governance Contract</strong> — token-weighted voting for protocol upgrades, fee changes, and treasury allocations.</li>
+        </ul>
+
+        <h2 id="services"><span class="num">05</span>Core Services</h2>
+        <p>Blockvyn ships five integrated service lines, each accessible from the operator dashboard:</p>
+
+        <h3>5.1 AI Agent Development</h3>
+        <p>Autonomous on-chain agents with LLM brains, multi-agent swarm coordination, agent-to-agent (A2A) payment rails, custom memory layers, and capability scoping.</p>
+
+        <h3>5.2 Smart Contract &amp; DeFi</h3>
+        <p>Solidity, Rust, and Move engineering. DeFi protocol architecture, token engineering, cross-chain bridge integration (LayerZero, Wormhole), and DApp frontends with Wagmi + Next.js.</p>
+
+        <h3>5.3 On-Chain Intelligence</h3>
+        <p>Real-time wallet and whale tracking, subgraph and indexer deployment, AI-powered trading signals, and predictive market models.</p>
+
+        <h3>5.4 Web3 Infrastructure</h3>
+        <p>Production-grade RPC nodes, validator operations, decentralized storage (IPFS, Arweave), oracle integration (Chainlink, Pyth), and ERC-4337 Account Abstraction wallets.</p>
+
+        <h3>5.5 Security &amp; Audit</h3>
+        <p>Smart contract audits, AI agent safety testing, penetration testing, and formal verification using industry-standard tooling (Slither, Mythril, Certora).</p>
+
+        <h2 id="tokenomics"><span class="num">06</span>Tokenomics</h2>
+
+        <h3>Token Specification</h3>
+        <ul>
+            <li><strong>Name:</strong> Blockvyn</li>
+            <li><strong>Ticker:</strong> <code>$BVYN</code></li>
+            <li><strong>Standard:</strong> ERC-20 (Ethereum) with bridged SPL version (Solana)</li>
+            <li><strong>Total Supply:</strong> 1,000,000,000 BVYN (fixed, no inflation)</li>
+            <li><strong>Decimals:</strong> 18</li>
+        </ul>
+
+        <h3>Distribution</h3>
+        <ul>
+            <li><strong>40%</strong> — Public Sale &amp; Liquidity (400M BVYN)</li>
+            <li><strong>20%</strong> — Ecosystem &amp; Builder Grants (200M BVYN, 4-year vesting)</li>
+            <li><strong>15%</strong> — Team &amp; Advisors (150M BVYN, 1-year cliff + 3-year linear)</li>
+            <li><strong>15%</strong> — Treasury &amp; DAO (150M BVYN, controlled by governance)</li>
+            <li><strong>10%</strong> — Strategic Partners (100M BVYN, 6-month cliff + 2-year linear)</li>
+        </ul>
+
+        <h3>Token Utility</h3>
+        <ul>
+            <li><strong>Service Payments</strong> — pay for engineering services and audits at a 20% discount when settled in BVYN.</li>
+            <li><strong>Agent Registration</strong> — staking BVYN required to mint Agent ID certificates.</li>
+            <li><strong>Governance</strong> — vote on protocol upgrades, treasury allocation, fee structures.</li>
+            <li><strong>Revenue Share</strong> — stakers earn pro-rata share of protocol service fees.</li>
+            <li><strong>Audit Bounties</strong> — third-party auditors compete in BVYN-denominated bounty pools.</li>
+        </ul>
+
+        <h2 id="roadmap"><span class="num">07</span>Roadmap</h2>
+
+        <h3>Phase 1 — Genesis (Q2 2026)</h3>
+        <ul>
+            <li>Token Generation Event (TGE) — <strong>29 May 2026, 5:00 PM UTC</strong></li>
+            <li>Public sale &amp; initial DEX liquidity (Uniswap V3, Raydium)</li>
+            <li>Agent Studio public launch with off-chain verification</li>
+            <li>First 100 verified agents onboarded</li>
+        </ul>
+
+        <h3>Phase 2 — Trust Registry (Q3 2026)</h3>
+        <ul>
+            <li>Deploy on-chain Trust Registry on Ethereum &amp; Base</li>
+            <li>Migrate all certificates to verifiable on-chain proofs</li>
+            <li>Public verification portal (<code>verify.blockvyn.com</code>)</li>
+            <li>SDK release for third-party integration</li>
+        </ul>
+
+        <h3>Phase 3 — Multi-Chain Expansion (Q4 2026)</h3>
+        <ul>
+            <li>Native deployment on Solana, Arbitrum, Optimism, BNB Chain</li>
+            <li>Cross-chain agent communication protocol (A2A messaging)</li>
+            <li>Decentralized governance live (BVYN holders vote on registry policy)</li>
+        </ul>
+
+        <h3>Phase 4 — Protocol Maturity (2027)</h3>
+        <ul>
+            <li>Permissionless registration — anyone can register agents directly on-chain</li>
+            <li>Auditor marketplace launch (BVYN bounty pools)</li>
+            <li>Full progressive decentralization &amp; transition to DAO governance</li>
+        </ul>
+
+        <h2 id="team"><span class="num">08</span>Team</h2>
+        <p>Blockvyn is built by a senior team of engineers from DeFi protocols, AI labs, and security firms. Core contributors maintain pseudonymous identities for operational security but have all completed third-party identity verification (KYC) with our compliance partner.</p>
+
+        <h3>Core Contributors</h3>
+        <ul>
+            <li><strong>0xNyx</strong> — Protocol Lead. Former smart contract engineer at top-10 DeFi protocol. 6+ years Solidity.</li>
+            <li><strong>Vyper.eth</strong> — AI/ML Lead. Ex-AI research; published work on multi-agent reinforcement learning.</li>
+            <li><strong>cipher_runner</strong> — Security Lead. Whitehat with $2M+ in disclosed bug bounties.</li>
+            <li><strong>helios.sol</strong> — Infrastructure Lead. Builds &amp; operates RPC infrastructure across 12+ chains.</li>
+        </ul>
+
+        <h3>Advisors</h3>
+        <ul>
+            <li>Strategic advisors from Tier-1 crypto funds and AI infrastructure providers (disclosed post-TGE).</li>
+        </ul>
+
+        <h2 id="risks"><span class="num">09</span>Risks &amp; Disclaimers</h2>
+        <p><strong>This is not financial advice.</strong> Cryptocurrency investments carry substantial risk including total loss of capital. Read carefully before any participation.</p>
+
+        <h3>Technical Risks</h3>
+        <ul>
+            <li>Smart contracts may contain undiscovered vulnerabilities despite multiple audits.</li>
+            <li>AI agents acting autonomously may produce unintended outcomes when given on-chain control.</li>
+            <li>Cross-chain bridges remain a leading attack surface in the crypto ecosystem.</li>
+        </ul>
+
+        <h3>Market Risks</h3>
+        <ul>
+            <li>BVYN token price may fluctuate significantly; no guarantee of return.</li>
+            <li>Liquidity may be limited in early phases.</li>
+            <li>Macro crypto market downturns can affect protocol adoption.</li>
+        </ul>
+
+        <h3>Regulatory Risks</h3>
+        <ul>
+            <li>Token classifications and AI agent regulations vary by jurisdiction and may change.</li>
+            <li>Users are responsible for compliance with their local laws.</li>
+            <li>Blockvyn does not service residents of sanctioned jurisdictions.</li>
+        </ul>
+
+        <h2 id="conclusion"><span class="num">10</span>Conclusion</h2>
+        <p>
+            The convergence of AI and Web3 is not a narrative — it is the infrastructure of the next decade. But infrastructure requires <strong>trust</strong>, and trust requires <strong>legitimacy primitives</strong> that anyone can verify.
+        </p>
+        <p>
+            Blockvyn ships those primitives: <em>provable agent identity, audited engineering, and a public trust registry</em>. We don't sell promises — we sell shipped systems with cryptographic receipts.
+        </p>
+        <p class="text-center text-[#A855F7] font-semibold mt-8">
+            Build with us. Launch with proof.<br>
+            <a href="index.html#launch" class="underline">29 May 2026 · 5:00 PM UTC</a>
+        </p>
+
+        <!-- Document footer -->
+        <div class="mt-16 pt-8 border-t border-white/10 text-center">
+            <div class="text-[10px] uppercase tracking-widest text-gray-500 font-sans mb-2">End of Whitepaper · Version 1.0</div>
+            <div class="flex justify-center gap-2 mt-4">
+                <a href="https://x.com/blockvyn" target="_blank" class="w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all">
+                    <iconify-icon icon="simple-icons:x" class="text-xs"></iconify-icon>
+                </a>
+                <a href="https://github.com/blockvyn" target="_blank" class="w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all">
+                    <iconify-icon icon="simple-icons:github" class="text-sm"></iconify-icon>
+                </a>
+                <a href="https://t.me/blockvyn" target="_blank" class="w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all">
+                    <iconify-icon icon="simple-icons:telegram" class="text-sm"></iconify-icon>
+                </a>
+            </div>
+            <p class="text-[10px] text-gray-600 mt-4 font-sans">© 2026 Blockvyn Protocol. All rights reserved.</p>
+        </div>
+
+    </article>
+</div>
+
+<script>
+// Active section highlight in TOC
+const tocLinks = document.querySelectorAll('.toc-link');
+const sections = Array.from(tocLinks).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
+function updateActiveTOC() {
+    const scrollY = window.scrollY + 150;
+    let active = sections[0];
+    for (const s of sections) {
+        if (s.offsetTop <= scrollY) active = s;
+    }
+    tocLinks.forEach(l => l.classList.remove('active'));
+    const activeLink = document.querySelector(`.toc-link[href="#${active.id}"]`);
+    if (activeLink) activeLink.classList.add('active');
+}
+
+window.addEventListener('scroll', updateActiveTOC, { passive: true });
+updateActiveTOC();
+</script>
+
+</body></html>

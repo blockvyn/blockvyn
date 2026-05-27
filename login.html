@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Blockvyn</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+.grid-bg {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; }
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease-out; }
+.purple-glow { background: radial-gradient(circle at center, rgba(168,85,247,0.15) 0%, transparent 70%); }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 12s linear infinite; }
+.method-tab.active { background: #A855F7; color: black; }
+.method-tab.active iconify-icon { color: black !important; }
+</style>
+</head>
+<body class="bg-[#050505] text-[#EAEAEA] font-['Space_Mono'] antialiased min-h-screen relative overflow-x-hidden">
+
+<!-- Background -->
+<div class="fixed inset-0 -z-10 pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-[800px] h-[800px] purple-glow rounded-full blur-2xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] purple-glow rounded-full blur-2xl"></div>
+</div>
+<div class="fixed inset-0 z-0 pointer-events-none grid-bg opacity-50"></div>
+
+<!-- TOP NAV -->
+<nav class="relative z-10 px-4 md:px-8 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 group">
+        <img src="logo.png" alt="Blockvyn" class="w-9 h-9 object-contain group-hover:rotate-12 transition-transform duration-500 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]">
+        <span class="tracking-tight text-lg uppercase font-sans font-semibold">Blockvyn</span>
+    </a>
+    <a href="index.html" class="text-xs border border-white/20 px-4 py-2 rounded-full hover:bg-white hover:text-black transition-colors font-sans uppercase flex items-center gap-1">
+        <iconify-icon icon="solar:home-linear"></iconify-icon>
+        Home
+    </a>
+</nav>
+
+<main class="relative z-10 px-4 flex items-center justify-center min-h-[calc(100vh-100px)] py-8">
+    <div class="w-full max-w-md fade-up">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex w-16 h-16 bg-[#A855F7] rounded-full items-center justify-center mb-4 spin-slow">
+                <iconify-icon icon="solar:lock-keyhole-bold" class="text-3xl text-black"></iconify-icon>
+            </div>
+            <h1 class="text-3xl uppercase tracking-tight font-sans font-semibold mb-2">Access Dashboard</h1>
+            <p class="text-xs text-gray-400 font-sans">Choose your preferred login method</p>
+        </div>
+
+        <!-- Method tabs -->
+        <div class="grid grid-cols-2 gap-2 mb-6 p-1 bg-[#0A0A0A] border border-white/10 rounded-full">
+            <button id="tab-email" onclick="switchMethod('email')" class="method-tab active py-3 px-4 rounded-full text-xs uppercase tracking-wide font-sans font-semibold transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:letter-linear" stroke-width="1.5"></iconify-icon>
+                Email
+            </button>
+            <button id="tab-phantom" onclick="switchMethod('phantom')" class="method-tab py-3 px-4 rounded-full text-xs uppercase tracking-wide font-sans font-semibold transition-all text-gray-400 flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:wallet-money-linear" stroke-width="1.5"></iconify-icon>
+                Phantom Wallet
+            </button>
+        </div>
+
+        <!-- EMAIL METHOD -->
+        <div id="method-email" class="bg-[#0A0A0A] border border-white/10 rounded-sm p-6 md:p-8">
+
+            <!-- Step 1: Email input -->
+            <div id="step-email">
+                <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Email Address</label>
+                <input id="login-email" type="email" placeholder="you@blockvyn.com" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700 mb-4">
+                <button onclick="sendOtp()" class="w-full bg-[#A855F7] text-black font-bold text-xs py-3 rounded-full hover:bg-white transition-colors uppercase tracking-wide font-sans flex items-center justify-center gap-2">
+                    <iconify-icon icon="solar:plain-2-linear"></iconify-icon>
+                    Send Verification Code
+                </button>
+            </div>
+
+            <!-- Step 2: OTP input -->
+            <div id="step-otp" class="hidden">
+                <div class="text-center mb-4">
+                    <iconify-icon icon="solar:letter-opened-bold" class="text-4xl text-[#A855F7] mb-2"></iconify-icon>
+                    <div class="text-xs text-gray-400 font-sans">6-digit code sent to</div>
+                    <div id="otp-email-display" class="text-sm text-white font-mono mb-1">—</div>
+                    <div class="text-[10px] text-gray-500 font-sans">Check inbox &amp; spam folder · Expires in 10 min</div>
+                </div>
+
+                <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Verification Code</label>
+                <input id="login-otp" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-2xl text-center tracking-[0.5em] transition-colors text-white placeholder-gray-700 mb-4">
+                <button onclick="verifyOtp()" class="w-full bg-[#A855F7] text-black font-bold text-xs py-3 rounded-full hover:bg-white transition-colors uppercase tracking-wide font-sans flex items-center justify-center gap-2 mb-2">
+                    <iconify-icon icon="solar:verified-check-bold"></iconify-icon>
+                    Verify &amp; Login
+                </button>
+                <button onclick="resendOtp()" id="resend-btn" class="w-full text-[10px] text-gray-500 hover:text-[#A855F7] font-sans uppercase tracking-wider mb-1">Resend code</button>
+                <button onclick="backToEmail()" class="w-full text-[10px] text-gray-500 hover:text-[#A855F7] font-sans uppercase tracking-wider">← Use different email</button>
+            </div>
+        </div>
+
+        <!-- PHANTOM METHOD -->
+        <div id="method-phantom" class="hidden bg-[#0A0A0A] border border-white/10 rounded-sm p-6 md:p-8">
+            <div class="text-center mb-6">
+                <div class="inline-flex w-20 h-20 bg-gradient-to-br from-[#A855F7] to-[#7C3AED] rounded-full items-center justify-center mb-4">
+                    <iconify-icon icon="solar:ghost-bold" class="text-4xl text-white"></iconify-icon>
+                </div>
+                <h3 class="text-lg uppercase font-sans font-semibold tracking-tight mb-2">Connect Phantom</h3>
+                <p class="text-xs text-gray-400 font-sans leading-relaxed">
+                    Sign in instantly with your Phantom wallet. No email or password needed — your wallet is your identity.
+                </p>
+            </div>
+
+            <button onclick="connectPhantom()" class="w-full bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-white font-bold text-sm py-4 rounded-full hover:opacity-90 transition-opacity uppercase tracking-wide font-sans flex items-center justify-center gap-2 mb-3">
+                <iconify-icon icon="solar:wallet-money-bold"></iconify-icon>
+                Connect Phantom Wallet
+            </button>
+
+            <div id="phantom-status" class="text-[11px] text-center text-gray-500 font-sans"></div>
+
+            <div class="mt-6 pt-6 border-t border-white/10 text-center">
+                <p class="text-[11px] text-gray-500 font-sans mb-2">Don't have Phantom?</p>
+                <a href="https://phantom.app/" target="_blank" class="text-xs text-[#A855F7] hover:underline font-sans">Download Phantom Wallet →</a>
+            </div>
+        </div>
+
+        <!-- Footer note -->
+        <div class="text-center mt-6">
+            <p class="text-[10px] text-gray-600 font-sans leading-relaxed">
+                By logging in, you agree to Blockvyn's <a href="#" class="text-[#A855F7] hover:underline">Terms</a> &amp; <a href="#" class="text-[#A855F7] hover:underline">Privacy Policy</a>.<br>
+                Your session is stored locally on this device.
+            </p>
+        </div>
+
+    </div>
+</main>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#A855F7] text-black px-6 py-3 rounded-full font-semibold text-sm shadow-2xl z-[100] hidden font-sans flex items-center gap-2">
+    <iconify-icon icon="solar:check-circle-bold" class="text-xl"></iconify-icon>
+    <span id="toast-msg">Done</span>
+</div>
+
+<script>
+const AUTH_KEY = 'blockvyn_auth_v1';
+
+// If already logged in, redirect to dashboard
+if (localStorage.getItem(AUTH_KEY)) {
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get('redirect') || 'dashboard.html';
+    window.location.href = redirect;
+}
+
+function switchMethod(method) {
+    document.querySelectorAll('.method-tab').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-gray-400');
+    });
+    document.getElementById('tab-' + method).classList.add('active');
+    document.getElementById('tab-' + method).classList.remove('text-gray-400');
+    document.getElementById('method-email').classList.toggle('hidden', method !== 'email');
+    document.getElementById('method-phantom').classList.toggle('hidden', method !== 'phantom');
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    t.classList.add('flex');
+    setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2500);
+}
+
+// === EMAIL OTP (PHP backend) ===
+const API_BASE = 'api'; // relative path to api/ folder
+
+async function sendOtp() {
+    const email = document.getElementById('login-email').value.trim();
+    if (!email || !email.includes('@')) {
+        showToast('Enter a valid email');
+        return;
+    }
+
+    const btn = event?.target?.closest('button');
+    const originalText = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<iconify-icon icon="solar:refresh-linear" class="animate-spin"></iconify-icon> Sending...';
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/send-otp.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+            showToast(data.error || 'Failed to send code');
+            if (btn) { btn.disabled = false; btn.innerHTML = originalText; }
+            return;
+        }
+
+        sessionStorage.setItem('blockvyn_otp_email', email);
+        document.getElementById('otp-email-display').textContent = email;
+        document.getElementById('step-email').classList.add('hidden');
+        document.getElementById('step-otp').classList.remove('hidden');
+        setTimeout(() => document.getElementById('login-otp').focus(), 100);
+        showToast('Code sent — check your inbox');
+    } catch (err) {
+        console.error(err);
+        showToast('Network error — try again');
+        if (btn) { btn.disabled = false; btn.innerHTML = originalText; }
+    }
+}
+
+async function resendOtp() {
+    const email = sessionStorage.getItem('blockvyn_otp_email');
+    if (!email) return backToEmail();
+    const btn = document.getElementById('resend-btn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+        const res = await fetch(`${API_BASE}/send-otp.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('New code sent');
+        } else {
+            showToast(data.error || 'Failed to resend');
+        }
+    } catch {
+        showToast('Network error');
+    }
+    setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Resend code';
+    }, 60000);
+}
+
+function backToEmail() {
+    document.getElementById('step-email').classList.remove('hidden');
+    document.getElementById('step-otp').classList.add('hidden');
+    document.getElementById('login-otp').value = '';
+}
+
+async function verifyOtp() {
+    const otp = document.getElementById('login-otp').value.trim();
+    const email = sessionStorage.getItem('blockvyn_otp_email');
+    if (otp.length !== 6) {
+        showToast('Enter 6-digit code');
+        return;
+    }
+    try {
+        const res = await fetch(`${API_BASE}/verify-otp.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ email, otp })
+        });
+        const data = await res.json();
+        if (!data.success) {
+            showToast(data.error || 'Invalid code');
+            return;
+        }
+        localStorage.setItem(AUTH_KEY, JSON.stringify({
+            method: 'email',
+            identifier: email,
+            token: data.token,
+            loginAt: Date.now()
+        }));
+        sessionStorage.removeItem('blockvyn_otp_email');
+        showToast('Welcome to Blockvyn');
+        setTimeout(() => {
+            const params = new URLSearchParams(window.location.search);
+            window.location.href = params.get('redirect') || 'dashboard.html';
+        }, 800);
+    } catch (err) {
+        console.error(err);
+        showToast('Network error — try again');
+    }
+}
+
+// Auto-submit on 6 digits
+document.getElementById('login-otp').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '');
+    if (e.target.value.length === 6) {
+        setTimeout(verifyOtp, 200);
+    }
+});
+
+// === PHANTOM WALLET ===
+async function connectPhantom() {
+    const statusEl = document.getElementById('phantom-status');
+    statusEl.innerHTML = '<span class="text-[#A855F7]">Connecting to Phantom...</span>';
+
+    // Detect Phantom
+    const provider = window.phantom?.solana;
+    if (!provider?.isPhantom) {
+        statusEl.innerHTML = '<span class="text-red-400">Phantom not detected. Opening download page...</span>';
+        setTimeout(() => window.open('https://phantom.app/', '_blank'), 800);
+        return;
+    }
+
+    try {
+        const resp = await provider.connect();
+        const publicKey = resp.publicKey.toString();
+        const shortKey = publicKey.slice(0, 4) + '...' + publicKey.slice(-4);
+        statusEl.innerHTML = `<span class="text-green-400">✓ Connected: ${shortKey}</span>`;
+
+        localStorage.setItem(AUTH_KEY, JSON.stringify({
+            method: 'phantom',
+            identifier: publicKey,
+            loginAt: Date.now()
+        }));
+        showToast('Wallet connected — entering dashboard');
+        setTimeout(() => {
+            const params = new URLSearchParams(window.location.search);
+            window.location.href = params.get('redirect') || 'dashboard.html';
+        }, 800);
+    } catch (e) {
+        statusEl.innerHTML = '<span class="text-red-400">Connection rejected or failed</span>';
+        console.error(e);
+    }
+}
+</script>
+
+</body></html>

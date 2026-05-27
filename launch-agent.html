@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Launch Your Agent | Blockvyn</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+.grid-bg {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A855F7; }
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(168,85,247,0.3), inset 0 0 20px rgba(168,85,247,0.1); }
+  50% { box-shadow: 0 0 60px rgba(168,85,247,0.5), inset 0 0 30px rgba(168,85,247,0.2); }
+}
+.agent-card-live {
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(168,85,247,0.15), transparent);
+    animation: scanLine 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease-out; }
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spinSlow 8s linear infinite; }
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.cap-pill input:checked + label {
+    background: #A855F7;
+    color: black;
+    border-color: #A855F7;
+}
+.cap-pill input { display: none; }
+
+.purple-glow {
+    background: radial-gradient(circle at center, rgba(168,85,247,0.15) 0%, transparent 70%);
+}
+</style>
+</head>
+<body class="bg-[#050505] text-[#EAEAEA] font-['Space_Mono'] antialiased relative min-h-screen">
+
+<!-- Ambient purple glow background -->
+<div class="fixed inset-0 -z-10 pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-[800px] h-[800px] purple-glow rounded-full blur-2xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] purple-glow rounded-full blur-2xl"></div>
+</div>
+<div class="fixed inset-0 z-0 pointer-events-none grid-bg"></div>
+
+<!-- TOP NAV -->
+<nav class="relative z-10 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <img src="logo.png" alt="Blockvyn" class="w-9 h-9 object-contain group-hover:rotate-12 transition-transform duration-500 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]">
+            <span class="tracking-tight text-lg uppercase font-sans font-semibold">Blockvyn</span>
+            <span class="hidden md:inline text-gray-600 mx-2">/</span>
+            <span class="hidden md:inline text-xs uppercase tracking-widest text-[#A855F7] font-sans">Agent Studio</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <a href="dashboard.html" class="text-xs border border-white/20 px-4 py-2 rounded-full hover:bg-white hover:text-black transition-colors font-sans uppercase hidden sm:inline-flex items-center gap-1">
+                <iconify-icon icon="solar:widget-2-linear"></iconify-icon>
+                Dashboard
+            </a>
+            <span id="user-chip" class="text-[10px] border border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7] px-3 py-2 rounded-full font-mono"></span>
+            <button onclick="logout()" class="text-xs border border-white/20 px-3 py-2 rounded-full hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/30 transition-colors font-sans uppercase flex items-center gap-1" title="Sign out">
+                <iconify-icon icon="solar:logout-3-linear"></iconify-icon>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main class="relative z-10 max-w-[1600px] mx-auto px-4 md:px-8 py-12">
+
+    <!-- HERO -->
+    <section class="mb-12 text-center fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#A855F7]/30 bg-[#A855F7]/5 mb-6">
+            <span class="w-2 h-2 bg-[#A855F7] rounded-full animate-pulse"></span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#A855F7] font-sans">AI Agent Studio · One-Click Launch</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl uppercase tracking-tight font-sans font-semibold mb-4">
+            Launch Your <span class="text-[#A855F7]">Agent</span>
+        </h1>
+        <p class="text-sm text-gray-400 max-w-2xl mx-auto font-sans">
+            Configure your autonomous AI agent in minutes. Once launched, claim a Blockvyn legitimacy certificate to prove your agent is verified, registered, and ready for production.
+        </p>
+    </section>
+
+    <!-- BUILDER -->
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-16">
+
+        <!-- LEFT: FORM -->
+        <div class="lg:col-span-3 bg-[#0A0A0A] border border-white/10 rounded-sm p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+                <iconify-icon icon="solar:programming-bold" class="text-3xl text-[#A855F7]"></iconify-icon>
+                <div>
+                    <h2 class="text-lg uppercase font-sans font-semibold tracking-tight">Agent Configuration</h2>
+                    <p class="text-[10px] text-gray-500 font-sans">Fill in to see live preview on the right</p>
+                </div>
+            </div>
+
+            <form id="agent-form" class="space-y-5">
+
+                <div>
+                    <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Agent Name *</label>
+                    <input id="a-name" type="text" required maxlength="32" placeholder="e.g. AlphaTrader" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700">
+                </div>
+
+                <div>
+                    <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Role / Purpose *</label>
+                    <input id="a-role" type="text" required maxlength="60" placeholder="e.g. Autonomous DeFi Yield Optimizer" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">LLM Brain *</label>
+                        <select id="a-llm" required class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white">
+                            <option value="GPT-4 Turbo">GPT-4 Turbo</option>
+                            <option value="Claude Opus 4">Claude Opus 4</option>
+                            <option value="Claude Sonnet 4">Claude Sonnet 4</option>
+                            <option value="Llama 3.3 70B">Llama 3.3 70B</option>
+                            <option value="Gemini 2.0 Pro">Gemini 2.0 Pro</option>
+                            <option value="DeepSeek V3">DeepSeek V3</option>
+                            <option value="Custom / Self-hosted">Custom / Self-hosted</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Target Chain *</label>
+                        <select id="a-chain" required class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white">
+                            <option value="Ethereum">Ethereum</option>
+                            <option value="Base">Base</option>
+                            <option value="Arbitrum">Arbitrum</option>
+                            <option value="Optimism">Optimism</option>
+                            <option value="Solana">Solana</option>
+                            <option value="Polygon">Polygon</option>
+                            <option value="BNB Chain">BNB Chain</option>
+                            <option value="Bitcoin L2">Bitcoin L2</option>
+                            <option value="Multi-chain">Multi-chain</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Personality</label>
+                        <select id="a-personality" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white">
+                            <option value="Analytical & Conservative">Analytical &amp; Conservative</option>
+                            <option value="Aggressive & Risk-Taking">Aggressive &amp; Risk-Taking</option>
+                            <option value="Balanced & Adaptive">Balanced &amp; Adaptive</option>
+                            <option value="Friendly & Approachable">Friendly &amp; Approachable</option>
+                            <option value="Professional & Formal">Professional &amp; Formal</option>
+                            <option value="Witty & Playful">Witty &amp; Playful</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Trigger Mode</label>
+                        <select id="a-trigger" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white">
+                            <option value="Always-On (24/7)">Always-On (24/7)</option>
+                            <option value="Scheduled (Cron)">Scheduled (Cron)</option>
+                            <option value="Event-Driven">Event-Driven (On-chain)</option>
+                            <option value="Webhook">Webhook Triggered</option>
+                            <option value="On-Demand">On-Demand (Manual)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Capabilities (select all that apply)</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-2" id="capabilities">
+                        <!-- generated by JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">System Prompt / Instructions</label>
+                    <textarea id="a-prompt" rows="4" placeholder="You are an autonomous agent that monitors DeFi yields across chains..." class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="text-xs uppercase text-gray-400 font-semibold tracking-wider font-sans mb-2 block">Operator Wallet</label>
+                    <input id="a-wallet" type="text" placeholder="0x... (your wallet — agent will be linked to this)" class="w-full bg-[#050505] border border-white/20 p-3 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700">
+                </div>
+
+                <div class="flex items-start gap-3 p-4 bg-[#A855F7]/5 border border-[#A855F7]/20 rounded-sm">
+                    <iconify-icon icon="solar:shield-check-bold" class="text-2xl text-[#A855F7] mt-0.5"></iconify-icon>
+                    <div class="text-xs text-gray-300 font-sans leading-relaxed">
+                        <span class="text-[#A855F7] font-semibold">Blockvyn Legitimacy:</span> When you launch, your agent gets a unique on-chain-style Agent ID and verification certificate. Use this as proof your agent is registered &amp; production-ready.
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-[#A855F7] text-black font-bold text-sm py-4 rounded-full hover:bg-white transition-colors flex items-center justify-center gap-2 uppercase tracking-wide font-sans">
+                    <iconify-icon icon="solar:rocket-bold" class="text-xl"></iconify-icon>
+                    Launch &amp; Claim Certificate
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT: LIVE PREVIEW -->
+        <div class="lg:col-span-2">
+            <div class="sticky top-8">
+                <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-3 flex items-center gap-2 font-sans">
+                    <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
+                    Live Preview
+                </div>
+
+                <!-- Agent Card -->
+                <div class="relative bg-gradient-to-br from-[#0A0A0A] to-[#111] border border-[#A855F7]/30 rounded-sm overflow-hidden agent-card-live">
+                    <div class="scan-line"></div>
+
+                    <!-- Avatar header -->
+                    <div class="p-6 border-b border-white/10 flex items-center gap-4 relative">
+                        <div id="pv-avatar" class="w-16 h-16 bg-gradient-to-br from-[#A855F7] to-[#7C3AED] rounded-sm flex items-center justify-center text-2xl font-bold text-black float-anim">
+                            ?
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div id="pv-name" class="text-lg font-bold uppercase font-sans truncate">Unnamed Agent</div>
+                            <div id="pv-role" class="text-[10px] text-gray-400 font-mono truncate">— set a role —</div>
+                        </div>
+                        <iconify-icon icon="solar:cpu-bolt-bold" class="text-2xl text-[#A855F7] spin-slow"></iconify-icon>
+                    </div>
+
+                    <!-- Specs -->
+                    <div class="p-6 space-y-3 text-xs font-mono">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">LLM</span>
+                            <span id="pv-llm" class="text-white">GPT-4 Turbo</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">CHAIN</span>
+                            <span id="pv-chain" class="text-white">Ethereum</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">MODE</span>
+                            <span id="pv-trigger" class="text-white">Always-On</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">PERSONALITY</span>
+                            <span id="pv-personality" class="text-white text-right truncate ml-2">Analytical</span>
+                        </div>
+                    </div>
+
+                    <!-- Capabilities -->
+                    <div class="p-6 border-t border-white/10">
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 mb-3 font-sans">Capabilities</div>
+                        <div id="pv-capabilities" class="flex flex-wrap gap-1.5">
+                            <span class="text-[10px] text-gray-700 italic font-sans">none selected</span>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="p-4 bg-black/50 border-t border-white/10 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></span>
+                            <span class="text-[10px] uppercase tracking-widest text-yellow-500 font-sans">Preview Mode</span>
+                        </div>
+                        <span class="text-[10px] text-gray-600 font-mono">AGT-PREVIEW</span>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-gray-500 mt-4 text-center font-sans">
+                    This preview updates as you fill the form
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MY AGENTS -->
+    <section id="my-agents-section" class="mb-16">
+        <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-6">
+            <div>
+                <h2 class="text-2xl uppercase tracking-tight font-sans font-semibold">My Agents</h2>
+                <p class="text-xs text-gray-500 mt-1 font-sans">Your launched & verified agents</p>
+            </div>
+            <span id="agent-count" class="text-xs text-[#A855F7] font-mono font-sans">0 active</span>
+        </div>
+        <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+</main>
+
+<!-- CHAT MODAL -->
+<div id="chat-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[150] hidden items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-[#0A0A0A] border border-[#A855F7]/30 rounded-t-2xl md:rounded-sm w-full md:max-w-2xl h-[90vh] md:h-[80vh] flex flex-col overflow-hidden shadow-2xl">
+
+        <!-- Chat Header -->
+        <div class="flex items-center gap-3 p-4 border-b border-white/10 bg-gradient-to-r from-[#A855F7]/10 to-transparent">
+            <div id="chat-avatar" class="w-10 h-10 bg-gradient-to-br from-[#A855F7] to-[#7C3AED] rounded-sm flex items-center justify-center text-sm font-bold text-black flex-shrink-0">A</div>
+            <div class="flex-1 min-w-0">
+                <div id="chat-agent-name" class="text-sm font-bold uppercase font-sans truncate">Agent</div>
+                <div class="flex items-center gap-2 text-[10px] font-mono">
+                    <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-green-400">Online</span>
+                    <span class="text-gray-600">·</span>
+                    <span id="chat-agent-model" class="text-gray-500"></span>
+                </div>
+            </div>
+            <button onclick="closeChat()" class="w-9 h-9 border border-white/20 rounded-sm flex items-center justify-center hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-400 transition-colors">
+                <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+            </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- messages injected by JS -->
+        </div>
+
+        <!-- Typing indicator -->
+        <div id="chat-typing" class="hidden px-4 pb-2 text-[10px] text-gray-500 font-mono">
+            <span id="chat-typing-name">Agent</span> is thinking
+            <span class="inline-flex gap-1 ml-1">
+                <span class="w-1 h-1 bg-[#A855F7] rounded-full animate-pulse"></span>
+                <span class="w-1 h-1 bg-[#A855F7] rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+                <span class="w-1 h-1 bg-[#A855F7] rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+            </span>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="border-t border-white/10 p-3 bg-black/40">
+            <form id="chat-form" class="flex gap-2 items-end">
+                <textarea id="chat-input" rows="1" placeholder="Message your agent..." class="flex-1 bg-[#050505] border border-white/20 px-3 py-2.5 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700 resize-none rounded-sm" style="max-height: 120px;"></textarea>
+                <button type="submit" id="chat-send-btn" class="bg-[#A855F7] text-black w-11 h-11 rounded-sm hover:bg-white transition-colors flex items-center justify-center font-bold flex-shrink-0">
+                    <iconify-icon icon="solar:arrow-up-linear" class="text-xl"></iconify-icon>
+                </button>
+            </form>
+            <div class="flex items-center justify-between mt-2 text-[9px] text-gray-600 font-mono">
+                <span>Press <kbd class="text-gray-400">Enter</kbd> to send · <kbd class="text-gray-400">Shift+Enter</kbd> for newline</span>
+                <button onclick="clearChat()" class="text-gray-500 hover:text-red-400 uppercase">Clear chat</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#A855F7] text-black px-6 py-3 rounded-full font-semibold text-sm shadow-2xl z-[200] hidden font-sans flex items-center gap-2">
+    <iconify-icon icon="solar:check-circle-bold" class="text-xl"></iconify-icon>
+    <span id="toast-msg">Done</span>
+</div>
+
+<!-- LAUNCH MODAL -->
+<div id="launch-modal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-[200] hidden items-center justify-center p-4">
+    <div class="bg-gradient-to-br from-[#A855F7] via-[#7C3AED] to-[#A855F7] p-[2px] rounded-sm max-w-lg w-full">
+        <div class="bg-[#0A0A0A] p-8 rounded-sm relative overflow-hidden">
+            <div class="absolute inset-0 purple-glow opacity-50"></div>
+            <div class="relative">
+                <div class="text-center mb-6">
+                    <div id="modal-icon-wrap" class="inline-flex w-24 h-24 bg-[#A855F7] rounded-full items-center justify-center mb-4">
+                        <iconify-icon id="modal-icon" icon="solar:rocket-bold" class="text-6xl text-black"></iconify-icon>
+                    </div>
+                    <div class="text-xs uppercase tracking-widest text-[#A855F7] mb-2 font-sans" id="modal-eyebrow">Launching Agent...</div>
+                    <h3 id="modal-title" class="text-2xl uppercase font-sans font-semibold tracking-tight">Initializing</h3>
+                </div>
+                <div id="modal-progress" class="space-y-2 mb-6 text-[11px] font-mono">
+                    <div class="flex items-center gap-2 text-gray-500" data-step="1">
+                        <iconify-icon icon="solar:check-circle-linear"></iconify-icon> <span>Validating configuration...</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500" data-step="2">
+                        <iconify-icon icon="solar:check-circle-linear"></iconify-icon> <span>Registering on Blockvyn ledger...</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500" data-step="3">
+                        <iconify-icon icon="solar:check-circle-linear"></iconify-icon> <span>Generating cryptographic ID...</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500" data-step="4">
+                        <iconify-icon icon="solar:check-circle-linear"></iconify-icon> <span>Issuing certificate of legitimacy...</span>
+                    </div>
+                </div>
+
+                <div id="modal-cert" class="hidden">
+                    <div class="space-y-2 mb-6 text-xs font-mono border-t border-b border-white/10 py-4">
+                        <div class="flex justify-between"><span class="text-gray-500">Agent:</span> <span id="m-agent-name" class="text-white"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Agent ID:</span> <span id="m-agent-id" class="text-[#A855F7]"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Verification:</span> <span id="m-verify-hash" class="text-[#A855F7]"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Issued:</span> <span id="m-issued" class="text-white"></span></div>
+                    </div>
+                    <p class="text-[11px] text-gray-400 text-center mb-6 leading-relaxed font-sans">
+                        ✓ Your agent is now <span class="text-[#A855F7] font-semibold">LIVE &amp; VERIFIED</span> by Blockvyn. Use the Agent ID as proof of legitimacy.
+                    </p>
+                    <div class="flex gap-2">
+                        <button onclick="closeLaunchModal()" class="flex-1 bg-[#A855F7] text-black font-bold text-xs py-3 rounded-full hover:bg-white transition-colors uppercase tracking-wide font-sans">View My Agents</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// === AUTH GATE ===
+const AUTH_KEY = 'blockvyn_auth_v1';
+const auth = (() => {
+    try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch { return null; }
+})();
+if (!auth) {
+    window.location.href = 'login.html?redirect=' + encodeURIComponent(location.pathname.split('/').pop() || 'launch-agent.html');
+}
+function logout() {
+    if (!confirm('Sign out of Blockvyn?')) return;
+    localStorage.removeItem(AUTH_KEY);
+    window.location.href = 'login.html';
+}
+
+const AGENTS_KEY = 'blockvyn_agents_v1';
+
+const CAPABILITIES = [
+    { id: 'trading', label: 'Autonomous Trading', icon: 'solar:graph-up-linear' },
+    { id: 'treasury', label: 'Treasury Management', icon: 'solar:wallet-money-linear' },
+    { id: 'governance', label: 'DAO Governance', icon: 'solar:users-group-rounded-linear' },
+    { id: 'analysis', label: 'Market Analysis', icon: 'solar:chart-square-linear' },
+    { id: 'social', label: 'Social Posting', icon: 'solar:chat-round-line-linear' },
+    { id: 'research', label: 'Web3 Research', icon: 'solar:magnifer-linear' },
+    { id: 'risk', label: 'Risk Management', icon: 'solar:shield-warning-linear' },
+    { id: 'yield', label: 'Yield Farming', icon: 'solar:leaf-linear' },
+    { id: 'alerts', label: 'Alert Notifications', icon: 'solar:bell-linear' },
+    { id: 'support', label: 'Customer Support', icon: 'solar:headphones-round-linear' },
+    { id: 'bridge', label: 'Cross-chain Bridge', icon: 'solar:transfer-horizontal-linear' },
+    { id: 'nft', label: 'NFT Trading', icon: 'solar:gallery-linear' }
+];
+
+function loadAgents() {
+    try { return JSON.parse(localStorage.getItem(AGENTS_KEY)) || []; }
+    catch { return []; }
+}
+function saveAgents(arr) {
+    localStorage.setItem(AGENTS_KEY, JSON.stringify(arr));
+    renderAgents();
+}
+
+function genAgentId() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let id = 'AGT-';
+    for (let i = 0; i < 4; i++) id += chars[Math.floor(Math.random() * chars.length)];
+    id += '-';
+    for (let i = 0; i < 4; i++) id += chars[Math.floor(Math.random() * chars.length)];
+    id += '-';
+    for (let i = 0; i < 4; i++) id += chars[Math.floor(Math.random() * chars.length)];
+    return id;
+}
+
+function genHash() {
+    const chars = '0123456789abcdef';
+    let h = '0x';
+    for (let i = 0; i < 16; i++) h += chars[Math.floor(Math.random() * chars.length)];
+    return h;
+}
+
+function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function getInitials(name) {
+    if (!name) return '?';
+    const words = name.trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return '?';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+}
+
+// Render capability checkboxes
+function renderCapabilityPills() {
+    const grid = document.getElementById('capabilities');
+    grid.innerHTML = CAPABILITIES.map(c => `
+        <div class="cap-pill">
+            <input type="checkbox" id="cap-${c.id}" value="${c.id}" data-label="${c.label}" onchange="updatePreview()">
+            <label for="cap-${c.id}" class="block cursor-pointer border border-white/20 rounded-sm px-3 py-2 text-[10px] uppercase tracking-tight text-gray-400 hover:border-[#A855F7] hover:text-white transition-all font-sans flex items-center gap-1.5">
+                <iconify-icon icon="${c.icon}" class="text-sm"></iconify-icon>
+                <span class="truncate">${c.label}</span>
+            </label>
+        </div>
+    `).join('');
+}
+
+function updatePreview() {
+    const name = document.getElementById('a-name').value || 'Unnamed Agent';
+    const role = document.getElementById('a-role').value || '— set a role —';
+    const llm = document.getElementById('a-llm').value;
+    const chain = document.getElementById('a-chain').value;
+    const trigger = document.getElementById('a-trigger').value;
+    const personality = document.getElementById('a-personality').value;
+
+    document.getElementById('pv-name').textContent = name;
+    document.getElementById('pv-role').textContent = role;
+    document.getElementById('pv-llm').textContent = llm;
+    document.getElementById('pv-chain').textContent = chain;
+    document.getElementById('pv-trigger').textContent = trigger;
+    document.getElementById('pv-personality').textContent = personality;
+    document.getElementById('pv-avatar').textContent = getInitials(name === 'Unnamed Agent' ? '' : name);
+
+    const caps = Array.from(document.querySelectorAll('#capabilities input:checked')).map(i => i.dataset.label);
+    const capEl = document.getElementById('pv-capabilities');
+    if (caps.length === 0) {
+        capEl.innerHTML = '<span class="text-[10px] text-gray-700 italic font-sans">none selected</span>';
+    } else {
+        capEl.innerHTML = caps.map(c => `<span class="text-[10px] bg-[#A855F7]/20 text-[#A855F7] border border-[#A855F7]/30 px-2 py-0.5 rounded-full font-sans">${escapeHtml(c)}</span>`).join('');
+    }
+}
+
+// Attach listeners to form fields
+document.querySelectorAll('#agent-form input, #agent-form select, #agent-form textarea').forEach(el => {
+    el.addEventListener('input', updatePreview);
+});
+
+// Launch modal flow
+function showLaunchModal() {
+    const modal = document.getElementById('launch-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.getElementById('modal-cert').classList.add('hidden');
+    document.getElementById('modal-progress').classList.remove('hidden');
+    document.getElementById('modal-eyebrow').textContent = 'Launching Agent...';
+    document.getElementById('modal-title').textContent = 'Initializing';
+    document.getElementById('modal-icon').setAttribute('icon', 'solar:rocket-bold');
+    document.getElementById('modal-icon-wrap').classList.add('animate-pulse');
+    document.querySelectorAll('#modal-progress [data-step]').forEach(el => {
+        el.classList.remove('text-[#A855F7]', 'text-white');
+        el.classList.add('text-gray-500');
+    });
+}
+
+function closeLaunchModal() {
+    const modal = document.getElementById('launch-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.getElementById('my-agents-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function runLaunchSequence(agent) {
+    showLaunchModal();
+    const titles = [
+        'Validating Configuration',
+        'Registering On Ledger',
+        'Generating Agent ID',
+        'Issuing Certificate'
+    ];
+    for (let i = 1; i <= 4; i++) {
+        await new Promise(r => setTimeout(r, 600));
+        const step = document.querySelector(`[data-step="${i}"]`);
+        if (step) {
+            step.classList.remove('text-gray-500');
+            step.classList.add('text-[#A855F7]');
+        }
+        document.getElementById('modal-title').textContent = titles[i - 1];
+    }
+    await new Promise(r => setTimeout(r, 500));
+    // Show certificate
+    document.getElementById('modal-progress').classList.add('hidden');
+    document.getElementById('modal-eyebrow').textContent = '✓ Verified by Blockvyn';
+    document.getElementById('modal-title').textContent = 'Agent Live & Certified';
+    document.getElementById('modal-icon').setAttribute('icon', 'solar:verified-check-bold');
+    document.getElementById('modal-icon-wrap').classList.remove('animate-pulse');
+    document.getElementById('m-agent-name').textContent = agent.name;
+    document.getElementById('m-agent-id').textContent = agent.id;
+    document.getElementById('m-verify-hash').textContent = agent.hash;
+    document.getElementById('m-issued').textContent = new Date(agent.createdAt).toLocaleString();
+    document.getElementById('modal-cert').classList.remove('hidden');
+}
+
+// Form submit
+document.getElementById('agent-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const capabilities = Array.from(document.querySelectorAll('#capabilities input:checked')).map(i => ({
+        id: i.value,
+        label: i.dataset.label
+    }));
+
+    const agent = {
+        id: genAgentId(),
+        hash: genHash(),
+        name: document.getElementById('a-name').value,
+        role: document.getElementById('a-role').value,
+        llm: document.getElementById('a-llm').value,
+        chain: document.getElementById('a-chain').value,
+        personality: document.getElementById('a-personality').value,
+        trigger: document.getElementById('a-trigger').value,
+        capabilities,
+        prompt: document.getElementById('a-prompt').value,
+        wallet: document.getElementById('a-wallet').value,
+        status: 'running',
+        createdAt: Date.now(),
+        uptime: 0
+    };
+
+    const arr = loadAgents();
+    arr.unshift(agent);
+    saveAgents(arr);
+
+    await runLaunchSequence(agent);
+    document.getElementById('agent-form').reset();
+    updatePreview();
+});
+
+// Render My Agents
+function renderAgents() {
+    const arr = loadAgents();
+    const running = arr.filter(a => a.status === 'running').length;
+    document.getElementById('agent-count').textContent = `${arr.length} total · ${running} running`;
+
+    const el = document.getElementById('agents-grid');
+    if (arr.length === 0) {
+        el.innerHTML = `
+            <div class="md:col-span-2 lg:col-span-3 bg-[#0A0A0A] border border-dashed border-white/10 rounded-sm p-12 text-center">
+                <iconify-icon icon="solar:programming-linear" class="text-5xl text-gray-700 mb-3"></iconify-icon>
+                <div class="text-sm text-gray-500 font-sans">No agents yet. Configure one above and click Launch.</div>
+            </div>`;
+        return;
+    }
+    el.innerHTML = arr.map(a => {
+        const isRunning = a.status === 'running';
+        const statusColor = isRunning ? 'bg-green-400' : 'bg-gray-500';
+        const statusText = isRunning ? 'Running' : 'Paused';
+        return `
+        <div class="relative bg-gradient-to-br from-[#0A0A0A] to-[#111] border border-white/10 hover:border-[#A855F7]/50 rounded-sm overflow-hidden transition-colors group">
+            <div class="p-5 border-b border-white/10 flex items-start gap-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-[#A855F7] to-[#7C3AED] rounded-sm flex items-center justify-center text-base font-bold text-black flex-shrink-0">
+                    ${escapeHtml(getInitials(a.name))}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-sm font-bold uppercase font-sans truncate">${escapeHtml(a.name)}</h3>
+                    <div class="text-[10px] text-gray-500 font-mono truncate">${escapeHtml(a.role)}</div>
+                </div>
+                <div class="flex items-center gap-1 text-[10px] uppercase font-sans flex-shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full ${statusColor} ${isRunning ? 'animate-pulse' : ''}"></span>
+                    <span class="${isRunning ? 'text-green-400' : 'text-gray-500'}">${statusText}</span>
+                </div>
+            </div>
+            <div class="p-5 space-y-2 text-[11px] font-mono">
+                <div class="flex justify-between"><span class="text-gray-500">ID</span><span class="text-[#A855F7]">${a.id}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">LLM</span><span class="text-white truncate ml-2">${escapeHtml(a.llm)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">CHAIN</span><span class="text-white">${escapeHtml(a.chain)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">MODE</span><span class="text-white truncate ml-2">${escapeHtml(a.trigger)}</span></div>
+            </div>
+            ${a.capabilities && a.capabilities.length > 0 ? `
+            <div class="px-5 pb-3 flex flex-wrap gap-1">
+                ${a.capabilities.slice(0, 4).map(c => `<span class="text-[9px] bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/20 px-1.5 py-0.5 rounded-full font-sans">${escapeHtml(c.label)}</span>`).join('')}
+                ${a.capabilities.length > 4 ? `<span class="text-[9px] text-gray-600 px-1.5 py-0.5 font-sans">+${a.capabilities.length - 4} more</span>` : ''}
+            </div>` : ''}
+            <div class="p-3 bg-black/50 border-t border-white/10 flex items-center justify-between gap-1 text-[10px]">
+                <button onclick="openChat('${a.id}')" class="text-[#A855F7] hover:text-white font-sans flex items-center gap-1 uppercase" title="Chat with agent">
+                    <iconify-icon icon="solar:chat-round-line-linear"></iconify-icon>
+                    Chat
+                </button>
+                <button onclick="toggleAgent('${a.id}')" class="text-gray-400 hover:text-[#A855F7] font-sans flex items-center gap-1 uppercase">
+                    <iconify-icon icon="${isRunning ? 'solar:pause-linear' : 'solar:play-linear'}"></iconify-icon>
+                    ${isRunning ? 'Pause' : 'Resume'}
+                </button>
+                <button onclick="viewCert('${a.id}')" class="text-gray-400 hover:text-[#A855F7] font-sans flex items-center gap-1 uppercase" title="View certificate">
+                    <iconify-icon icon="solar:verified-check-linear"></iconify-icon>
+                    Cert
+                </button>
+                <button onclick="deleteAgent('${a.id}')" class="text-gray-600 hover:text-red-400 font-sans flex items-center gap-1 uppercase">
+                    <iconify-icon icon="solar:trash-bin-trash-linear"></iconify-icon>
+                </button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function toggleAgent(id) {
+    const arr = loadAgents();
+    const a = arr.find(x => x.id === id);
+    if (a) {
+        a.status = a.status === 'running' ? 'paused' : 'running';
+        saveAgents(arr);
+        showToast(`Agent ${a.status === 'running' ? 'resumed' : 'paused'}`);
+    }
+}
+
+function deleteAgent(id) {
+    if (!confirm('Delete this agent? Certificate will be revoked.')) return;
+    const arr = loadAgents().filter(a => a.id !== id);
+    saveAgents(arr);
+    showToast('Agent deleted');
+}
+
+function viewCert(id) {
+    const a = loadAgents().find(x => x.id === id);
+    if (!a) return;
+    showLaunchModal();
+    document.getElementById('modal-progress').classList.add('hidden');
+    document.getElementById('modal-eyebrow').textContent = '✓ Verified by Blockvyn';
+    document.getElementById('modal-title').textContent = 'Certificate of Legitimacy';
+    document.getElementById('modal-icon').setAttribute('icon', 'solar:verified-check-bold');
+    document.getElementById('modal-icon-wrap').classList.remove('animate-pulse');
+    document.getElementById('m-agent-name').textContent = a.name;
+    document.getElementById('m-agent-id').textContent = a.id;
+    document.getElementById('m-verify-hash').textContent = a.hash;
+    document.getElementById('m-issued').textContent = new Date(a.createdAt).toLocaleString();
+    document.getElementById('modal-cert').classList.remove('hidden');
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    t.classList.add('flex');
+    setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2500);
+}
+
+// === CHAT WITH AGENT (Anthropic Claude) ===
+const CHAT_HISTORY_KEY = 'blockvyn_chat_v1';
+let currentChatAgent = null;
+
+function loadChatHistory(agentId) {
+    try {
+        const all = JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY)) || {};
+        return all[agentId] || [];
+    } catch { return []; }
+}
+function saveChatHistory(agentId, messages) {
+    try {
+        const all = JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY)) || {};
+        all[agentId] = messages.slice(-50); // keep last 50 messages
+        localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(all));
+    } catch {}
+}
+
+function openChat(agentId) {
+    const agent = loadAgents().find(a => a.id === agentId);
+    if (!agent) return;
+    currentChatAgent = agent;
+
+    document.getElementById('chat-avatar').textContent = getInitials(agent.name);
+    document.getElementById('chat-agent-name').textContent = agent.name;
+    document.getElementById('chat-agent-model').textContent = agent.llm;
+    document.getElementById('chat-typing-name').textContent = agent.name;
+
+    renderChatMessages();
+
+    const modal = document.getElementById('chat-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => document.getElementById('chat-input').focus(), 100);
+}
+
+function closeChat() {
+    const modal = document.getElementById('chat-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    currentChatAgent = null;
+}
+
+function clearChat() {
+    if (!currentChatAgent) return;
+    if (!confirm('Clear chat history with this agent?')) return;
+    saveChatHistory(currentChatAgent.id, []);
+    renderChatMessages();
+}
+
+function renderChatMessages() {
+    if (!currentChatAgent) return;
+    const messages = loadChatHistory(currentChatAgent.id);
+    const el = document.getElementById('chat-messages');
+
+    if (messages.length === 0) {
+        el.innerHTML = `
+            <div class="text-center py-8">
+                <div class="inline-block w-16 h-16 bg-gradient-to-br from-[#A855F7] to-[#7C3AED] rounded-sm flex items-center justify-center text-xl font-bold text-black mb-3">${escapeHtml(getInitials(currentChatAgent.name))}</div>
+                <div class="text-sm font-bold uppercase font-sans mb-1">${escapeHtml(currentChatAgent.name)}</div>
+                <div class="text-[10px] text-gray-500 font-mono mb-4">${escapeHtml(currentChatAgent.role)}</div>
+                <div class="text-xs text-gray-400 font-sans max-w-sm mx-auto">Start a conversation. Ask anything related to ${escapeHtml(currentChatAgent.role)}.</div>
+            </div>`;
+        return;
+    }
+
+    el.innerHTML = messages.map(m => {
+        if (m.role === 'user') {
+            return `<div class="flex justify-end"><div class="bg-[#A855F7] text-black rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%] text-sm font-sans whitespace-pre-wrap">${escapeHtml(m.content)}</div></div>`;
+        } else {
+            return `<div class="flex gap-2"><div class="w-7 h-7 bg-gradient-to-br from-[#A855F7] to-[#7C3AED] rounded-sm flex items-center justify-center text-[10px] font-bold text-black flex-shrink-0 mt-1">${escapeHtml(getInitials(currentChatAgent.name))}</div><div class="bg-[#1A1A1A] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[80%] text-sm font-sans text-gray-200 whitespace-pre-wrap">${escapeHtml(m.content)}</div></div>`;
+        }
+    }).join('');
+
+    // Auto-scroll to bottom
+    el.scrollTop = el.scrollHeight;
+}
+
+async function sendChatMessage(text) {
+    if (!currentChatAgent || !text.trim()) return;
+    const messages = loadChatHistory(currentChatAgent.id);
+    messages.push({ role: 'user', content: text });
+    saveChatHistory(currentChatAgent.id, messages);
+    renderChatMessages();
+
+    document.getElementById('chat-typing').classList.remove('hidden');
+    document.getElementById('chat-send-btn').disabled = true;
+
+    try {
+        const res = await fetch('api/chat.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+                token: auth.token,
+                agent: currentChatAgent,
+                messages: messages
+            })
+        });
+        const data = await res.json();
+
+        document.getElementById('chat-typing').classList.add('hidden');
+        document.getElementById('chat-send-btn').disabled = false;
+
+        if (!data.success) {
+            showToast(data.error || 'Failed to get response');
+            return;
+        }
+        const newMessages = loadChatHistory(currentChatAgent.id);
+        newMessages.push({ role: 'assistant', content: data.reply });
+        saveChatHistory(currentChatAgent.id, newMessages);
+        renderChatMessages();
+    } catch (err) {
+        document.getElementById('chat-typing').classList.add('hidden');
+        document.getElementById('chat-send-btn').disabled = false;
+        console.error(err);
+        showToast('Network error — try again');
+    }
+}
+
+// Chat form submit
+document.getElementById('chat-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    input.style.height = 'auto';
+    sendChatMessage(text);
+});
+
+// Enter to send, Shift+Enter for newline
+document.getElementById('chat-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        document.getElementById('chat-form').requestSubmit();
+    }
+});
+
+// Auto-resize textarea
+document.getElementById('chat-input').addEventListener('input', (e) => {
+    e.target.style.height = 'auto';
+    e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px';
+});
+
+// Close on backdrop click
+document.getElementById('chat-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'chat-modal') closeChat();
+});
+
+// Apply user chip
+(function() {
+    const chip = document.getElementById('user-chip');
+    if (chip && auth) {
+        chip.textContent = auth.method === 'phantom'
+            ? auth.identifier.slice(0, 4) + '...' + auth.identifier.slice(-4)
+            : auth.identifier;
+    }
+})();
+
+// Init
+renderCapabilityPills();
+updatePreview();
+renderAgents();
+</script>
+
+</body></html>

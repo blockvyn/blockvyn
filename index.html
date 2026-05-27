@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockvyn | AI-Native Web3 Engineering &amp; Autonomous Agents</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+<style>
+.grid-bg {
+background-size: 40px 40px;
+background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+::-webkit-scrollbar {
+width: 6px;
+}
+::-webkit-scrollbar-track {
+background: #050505;
+}
+::-webkit-scrollbar-thumb {
+background: #333;
+border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #A855F7;
+}
+.page-transition {
+transition: opacity 0.5s ease-in-out;
+}
+
+/* Brand CTA section animations */
+@keyframes brandFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+@keyframes brandGlowPulse {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes shimmerSlide {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@keyframes orbitDot {
+    from { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
+}
+.brand-float { animation: brandFloat 5s ease-in-out infinite; }
+.brand-glow { animation: brandGlowPulse 4s ease-in-out infinite; }
+.text-shimmer {
+    background: linear-gradient(90deg, #A855F7 0%, #C084FC 25%, #FFFFFF 50%, #C084FC 75%, #A855F7 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerSlide 6s linear infinite;
+}
+.orbit-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #A855F7;
+    border-radius: 50%;
+    margin-top: -4px;
+    margin-left: -4px;
+    box-shadow: 0 0 12px #A855F7;
+    animation: orbitDot 12s linear infinite;
+}
+.orbit-dot.d2 { animation-duration: 18s; animation-direction: reverse; opacity: 0.6; }
+.orbit-dot.d3 { animation-duration: 22s; animation-delay: -5s; opacity: 0.4; background: #C084FC; }
+
+</style>
+</head>
+<body class="bg-[#050505] text-[#EAEAEA] font-['Space_Mono'] antialiased overflow-x-hidden selection:bg-[#A855F7] selection:text-black relative">
+
+<!-- Background (component) -->
+<div class="aura-background-component fixed top-0 left-0 w-screen h-screen -z-10 hue-rotate-[70deg] overflow-hidden"><div class="absolute w-full h-full left-0 top-0 -z-10" data-us-project="FA91ypkIWKOhjZEGAfQR"></div>
+<script type="text/javascript">
+  !function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.3/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();
+</script></div>
+
+    <!-- Background Layers -->
+    <div class="fixed inset-0 z-0 pointer-events-none grid-bg opacity-50"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed md:px-8 md:py-6 flex mix-blend-difference w-full z-50 pt-4 pr-4 pb-4 pl-4 top-0 left-0 items-center justify-between">
+        <a href="#" class="group flex items-center gap-2">
+            <img src="logo.png" alt="Blockvyn" class="w-9 h-9 object-contain group-hover:rotate-12 transition-transform duration-500 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]">
+            <span class="tracking-tight text-xl hidden md:block uppercase font-sans font-semibold">Blockvyn</span>
+        </a>
+
+        <!-- Nav Links -->
+        <div class="hidden md:flex items-center gap-1 bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-2 py-1">
+            <a href="#launch" class="text-xs hover:text-black hover:bg-[#A855F7] px-4 py-2 rounded-full transition-all font-sans">LAUNCH</a>
+            <a href="#services" class="text-xs hover:text-black hover:bg-[#A855F7] px-4 py-2 rounded-full transition-all font-sans">SERVICES</a>
+            <a href="whitepaper.html" class="text-xs hover:text-black hover:bg-[#A855F7] px-4 py-2 rounded-full transition-all font-sans">WHITEPAPER</a>
+            <a href="#why-us" class="text-xs hover:text-black hover:bg-[#A855F7] px-4 py-2 rounded-full transition-all font-sans">WHY US</a>
+            <a href="dashboard.html" class="text-xs bg-[#A855F7] text-black font-semibold px-4 py-2 rounded-full hover:bg-white transition-all font-sans">DASHBOARD</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Social Icons -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="https://x.com/blockvyn" target="_blank" class="w-9 h-9 flex items-center justify-center border border-white/20 rounded-full hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all" title="Follow on X">
+                    <iconify-icon icon="simple-icons:x" class="text-xs"></iconify-icon>
+                </a>
+                <a href="https://github.com/blockvyn" target="_blank" class="w-9 h-9 flex items-center justify-center border border-white/20 rounded-full hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all" title="GitHub">
+                    <iconify-icon icon="simple-icons:github" class="text-sm"></iconify-icon>
+                </a>
+                <a href="https://t.me/blockvyn" target="_blank" class="w-9 h-9 flex items-center justify-center border border-white/20 rounded-full hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all" title="Telegram">
+                    <iconify-icon icon="simple-icons:telegram" class="text-sm"></iconify-icon>
+                </a>
+            </div>
+            <a href="login.html" class="flex items-center gap-2 text-xs font-semibold border border-[#A855F7] bg-[#A855F7]/10 text-[#A855F7] px-4 py-2 rounded-full hover:bg-[#A855F7] hover:text-black transition-all cursor-pointer">
+                <iconify-icon icon="solar:login-2-linear" stroke-width="1.5" class="w-4 h-4"></iconify-icon>
+                <span class="hidden md:block font-sans uppercase">Login</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN HOME VIEW -->
+    <main class="page-transition z-10 pt-32 pb-20 relative" id="home-view">
+
+        <!-- Hero Section -->
+        <section class="px-4 md:px-8 mb-20 relative max-w-[1800px] mx-auto">
+            <div class="flex flex-col gap-6">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-2 h-2 bg-[#A855F7] rounded-full animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-gray-400 font-sans">AI × Web3 Engineering</span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl lg:text-8xl leading-[0.9] uppercase tracking-tight max-w-5xl font-sans font-semibold">
+                    Autonomous AI. <br>
+                    <span class="text-transparent font-sans font-semibold" style="-webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);">On-Chain &amp; Trustless</span> <br>
+                    <span class="text-[#A855F7] pr-4 font-sans font-semibold">Engineering.</span>
+                </h1>
+
+                <div class="mt-4 max-w-3xl border-l-2 border-[#A855F7] pl-4">
+                    <p class="text-sm md:text-base text-gray-300 leading-relaxed mb-8 font-sans">
+                        We build autonomous AI agents, battle-tested smart contracts, and full-stack Web3 systems. From LLM-powered agents to multi-chain DeFi — Blockvyn ships intelligence that lives on-chain.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="launch-agent.html" class="bg-[#A855F7] text-black font-semibold text-xs px-8 py-4 rounded-full hover:bg-white transition-colors flex items-center justify-center gap-2 uppercase tracking-wide font-sans">
+                            Launch Your Agent
+                            <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="text-lg"></iconify-icon>
+                        </a>
+                        <a href="#services" class="border border-white/20 text-white font-semibold text-xs px-8 py-4 rounded-full hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2 uppercase tracking-wide font-sans">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOKEN LAUNCH SECTION (horizontal full-width) -->
+        <section id="launch" class="px-4 md:px-8 max-w-[1800px] mx-auto mb-32 scroll-mt-24">
+            <div class="relative overflow-hidden bg-[#0A0A0A] border border-[#A855F7]/30 rounded-sm p-6 md:p-8">
+
+                <!-- Background glow -->
+                <div class="absolute -top-32 -right-32 w-80 h-80 bg-[#A855F7]/20 rounded-full blur-[120px] pointer-events-none"></div>
+                <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-[#7C3AED]/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+                <!-- Main horizontal row: Identity | Countdown | Buy -->
+                <div class="relative grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] gap-6 lg:gap-10 items-center mb-5">
+
+                    <!-- LEFT: Identity -->
+                    <div class="flex items-center gap-4">
+                        <img src="logo.png" alt="$BVYN" class="w-14 h-14 md:w-16 md:h-16 object-contain flex-shrink-0">
+                        <div>
+                            <div class="text-3xl md:text-4xl font-bold text-[#A855F7] tracking-tight font-sans leading-none">$BVYN</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-sans">Blockvyn Token</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-red-500/40 bg-red-500/10">
+                                    <span class="w-1 h-1 bg-red-500 rounded-full animate-pulse"></span>
+                                    <span class="text-[9px] uppercase tracking-widest text-red-400 font-semibold">Live</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTER: Countdown -->
+                    <div class="text-center lg:border-l lg:border-r lg:border-white/10 lg:px-10">
+                        <div class="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-2 font-sans">Launching In</div>
+                        <div id="countdown" class="grid grid-cols-4 gap-2 max-w-md mx-auto">
+                            <div class="bg-black/40 border border-[#A855F7]/30 rounded-sm py-2.5">
+                                <div id="cd-days" class="text-2xl md:text-3xl font-bold text-[#A855F7] tabular-nums font-sans leading-none">00</div>
+                                <div class="text-[9px] uppercase tracking-widest text-gray-500 mt-1 font-sans">Days</div>
+                            </div>
+                            <div class="bg-black/40 border border-[#A855F7]/30 rounded-sm py-2.5">
+                                <div id="cd-hours" class="text-2xl md:text-3xl font-bold text-[#A855F7] tabular-nums font-sans leading-none">00</div>
+                                <div class="text-[9px] uppercase tracking-widest text-gray-500 mt-1 font-sans">Hrs</div>
+                            </div>
+                            <div class="bg-black/40 border border-[#A855F7]/30 rounded-sm py-2.5">
+                                <div id="cd-mins" class="text-2xl md:text-3xl font-bold text-[#A855F7] tabular-nums font-sans leading-none">00</div>
+                                <div class="text-[9px] uppercase tracking-widest text-gray-500 mt-1 font-sans">Min</div>
+                            </div>
+                            <div class="bg-black/40 border border-[#A855F7]/30 rounded-sm py-2.5">
+                                <div id="cd-secs" class="text-2xl md:text-3xl font-bold text-[#A855F7] tabular-nums font-sans leading-none">00</div>
+                                <div class="text-[9px] uppercase tracking-widest text-gray-500 mt-1 font-sans">Sec</div>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-gray-400 mt-2 font-sans">29 May 2026 · 5:00 PM UTC</div>
+                        <div id="launched-banner" class="hidden mt-2 inline-flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/30 rounded-full text-[10px] uppercase tracking-widest text-green-400 font-sans font-semibold">
+                            🚀 LIVE
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Buy button -->
+                    <a id="buy-btn" href="https://pump.fun/" target="_blank" rel="noopener noreferrer" class="group relative block bg-gradient-to-r from-[#A855F7] via-[#9333EA] to-[#7C3AED] text-white font-bold text-sm px-6 py-4 rounded-sm hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-all uppercase tracking-wide font-sans overflow-hidden whitespace-nowrap">
+                        <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>
+                        <span class="relative flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:wallet-money-bold" class="text-xl"></iconify-icon>
+                            Buy on Pump.fun
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></iconify-icon>
+                        </span>
+                    </a>
+
+                </div>
+
+                <!-- BOTTOM: CA Strip (full width) -->
+                <div class="relative bg-black/40 border border-white/10 rounded-sm px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 flex-1 min-w-0">
+                        <span class="text-[9px] uppercase tracking-[0.3em] text-gray-500 font-sans whitespace-nowrap">Contract Address</span>
+                        <code id="ca-display" class="text-xs md:text-sm text-[#A855F7] font-mono truncate">TBA — Reveals at Launch</code>
+                    </div>
+                    <button id="ca-copy-btn" onclick="copyCA()" class="text-[10px] uppercase border border-white/20 px-3 py-1.5 rounded-full hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all font-sans whitespace-nowrap flex items-center gap-1 flex-shrink-0">
+                        <iconify-icon icon="solar:copy-linear"></iconify-icon>
+                        Copy
+                    </button>
+                </div>
+
+            </div>
+
+            <script>
+                const LAUNCH_TS = Date.UTC(2026, 4, 29, 17, 0, 0); // 29 May 2026, 5PM UTC (month is 0-indexed)
+                const CA_FINAL = '0xB10cv7n4...REVEAL'; // placeholder
+                function updateCountdown() {
+                    const now = Date.now();
+                    let diff = LAUNCH_TS - now;
+                    if (diff <= 0) {
+                        document.getElementById('cd-days').textContent = '00';
+                        document.getElementById('cd-hours').textContent = '00';
+                        document.getElementById('cd-mins').textContent = '00';
+                        document.getElementById('cd-secs').textContent = '00';
+                        const banner = document.getElementById('launched-banner');
+                        if (banner) banner.classList.remove('hidden');
+                        // Hide "after launch" note from buy button
+                        const note = document.getElementById('buy-pre-launch-note');
+                        if (note) note.style.display = 'none';
+                        return;
+                    }
+                    const d = Math.floor(diff / 86400000);
+                    const h = Math.floor((diff % 86400000) / 3600000);
+                    const m = Math.floor((diff % 3600000) / 60000);
+                    const s = Math.floor((diff % 60000) / 1000);
+                    document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+                    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                    document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+                    document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+                }
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+
+                function copyCA() {
+                    const txt = document.getElementById('ca-display').textContent;
+                    if (txt.startsWith('TBA')) {
+                        const btn = document.getElementById('ca-copy-btn');
+                        const original = btn.innerHTML;
+                        btn.innerHTML = '<iconify-icon icon="solar:info-circle-linear"></iconify-icon> Not yet';
+                        setTimeout(() => { btn.innerHTML = original; }, 1500);
+                        return;
+                    }
+                    navigator.clipboard.writeText(txt).then(() => {
+                        const btn = document.getElementById('ca-copy-btn');
+                        const original = btn.innerHTML;
+                        btn.innerHTML = '<iconify-icon icon="solar:check-circle-bold"></iconify-icon> Copied!';
+                        setTimeout(() => { btn.innerHTML = original; }, 1500);
+                    });
+                }
+
+                // .ics calendar file generation
+                (function() {
+                    const ics = [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Blockvyn//Launch//EN',
+                        'BEGIN:VEVENT',
+                        'UID:launch@blockvyn.com',
+                        'DTSTAMP:20260527T000000Z',
+                        'DTSTART:20260529T170000Z',
+                        'DTEND:20260529T180000Z',
+                        'SUMMARY:Blockvyn Token Launch',
+                        'DESCRIPTION:Blockvyn token launches on 29 May 2026 at 5PM UTC. Contract Address will be revealed at launch.',
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ].join('\r\n');
+                    const blob = new Blob([ics], { type: 'text/calendar' });
+                    const btn = document.getElementById('cal-btn');
+                    if (btn) btn.href = URL.createObjectURL(blob);
+                })();
+            </script>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="px-4 md:px-8 max-w-[1800px] mx-auto scroll-mt-24 mb-32">
+            <div class="flex items-end justify-between mb-8 border-b border-white/10 pb-4">
+                <h2 class="text-3xl uppercase tracking-tight font-sans font-semibold">Our Services</h2>
+                <span class="text-xs text-[#A855F7] font-mono hidden md:block font-sans">[AI-NATIVE WEB3 STACK]</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-6 auto-rows-[minmax(320px,auto)]">
+
+                <!-- AI Agent Development (Hero Accent) -->
+                <article class="md:col-span-3 bg-[#A855F7] text-black border border-[#A855F7] p-8 flex flex-col group rounded-sm shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+                    <div class="flex justify-between items-start mb-8">
+                        <iconify-icon icon="solar:programming-linear" stroke-width="1.5" class="text-4xl"></iconify-icon>
+                        <span class="font-bold text-xs border border-black px-2 py-0.5 rounded-full uppercase font-sans">Flagship</span>
+                    </div>
+                    <h3 class="text-2xl uppercase mb-4 tracking-tight font-sans font-semibold">AI Agent<br>Development</h3>
+                    <ul class="space-y-3 text-xs font-mono font-semibold opacity-85 flex-1">
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-xl mt-0.5"></iconify-icon> Autonomous On-Chain Agents</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-xl mt-0.5"></iconify-icon> LLM Integration (GPT, Claude, Llama)</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-xl mt-0.5"></iconify-icon> Multi-Agent Swarm Systems</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-xl mt-0.5"></iconify-icon> Agent-to-Agent Payments (A2A)</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-xl mt-0.5"></iconify-icon> Custom Tooling &amp; Memory Layers</li>
+                    </ul>
+                </article>
+
+                <!-- Smart Contract & DeFi -->
+                <article class="md:col-span-3 bg-[#111] border border-white/10 p-8 flex flex-col group hover:border-[#A855F7] transition-colors rounded-sm">
+                    <div class="flex justify-between items-start mb-8">
+                        <iconify-icon icon="solar:document-add-linear" stroke-width="1.5" class="text-4xl text-[#A855F7]"></iconify-icon>
+                        <span class="font-mono text-xs text-gray-500 font-sans">02</span>
+                    </div>
+                    <h3 class="text-2xl uppercase mb-4 tracking-tight font-sans font-semibold">Smart Contract<br>&amp; DeFi</h3>
+                    <ul class="space-y-3 text-xs text-gray-400 font-mono flex-1">
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Solidity / Rust / Move Engineering</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> DeFi Protocol Architecture</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Token Engineering &amp; Tokenomics</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Cross-Chain Bridges &amp; LayerZero</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> DApp Frontend (Next.js + Wagmi)</li>
+                    </ul>
+                </article>
+
+                <!-- On-Chain Analytics -->
+                <article class="md:col-span-2 bg-[#111] border border-white/10 p-8 flex flex-col group hover:border-[#A855F7] transition-colors rounded-sm">
+                    <div class="flex justify-between items-start mb-8">
+                        <iconify-icon icon="solar:chart-square-linear" stroke-width="1.5" class="text-4xl text-[#A855F7]"></iconify-icon>
+                        <span class="font-mono text-xs text-gray-500 font-sans">03</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl uppercase mb-4 tracking-tight font-sans font-semibold">On-Chain<br>Intelligence</h3>
+                    <ul class="space-y-3 text-xs text-gray-400 font-mono flex-1">
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Wallet &amp; Whale Tracking</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> AI-Powered Trading Signals</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Subgraph &amp; Indexer Setup</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Predictive Market Models</li>
+                    </ul>
+                </article>
+
+                <!-- Web3 Infrastructure -->
+                <article class="md:col-span-2 bg-[#111] border border-white/10 p-8 flex flex-col group hover:border-[#A855F7] transition-colors rounded-sm">
+                    <div class="flex justify-between items-start mb-8">
+                        <iconify-icon icon="solar:server-square-linear" stroke-width="1.5" class="text-4xl text-[#A855F7]"></iconify-icon>
+                        <span class="font-mono text-xs text-gray-500 font-sans">04</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl uppercase mb-4 tracking-tight font-sans font-semibold">Web3<br>Infrastructure</h3>
+                    <ul class="space-y-3 text-xs text-gray-400 font-mono flex-1">
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> RPC Nodes &amp; Validator Ops</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> IPFS / Arweave Storage</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Oracle &amp; Chainlink Integration</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Account Abstraction Wallets</li>
+                    </ul>
+                </article>
+
+                <!-- Security & Audit -->
+                <article class="md:col-span-2 bg-[#111] border border-white/10 p-8 flex flex-col group hover:border-[#A855F7] transition-colors rounded-sm">
+                    <div class="flex justify-between items-start mb-8">
+                        <iconify-icon icon="solar:shield-keyhole-linear" stroke-width="1.5" class="text-4xl text-[#A855F7]"></iconify-icon>
+                        <span class="font-mono text-xs text-gray-500 font-sans">05</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl uppercase mb-4 tracking-tight font-sans font-semibold">Security<br>&amp; Audit</h3>
+                    <ul class="space-y-3 text-xs text-gray-400 font-mono flex-1">
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Smart Contract Audit</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> AI Agent Safety Testing</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Penetration Testing</li>
+                        <li class="flex items-start gap-2 font-sans"><iconify-icon icon="solar:check-circle-linear" class="text-[#A855F7] text-base mt-0.5"></iconify-icon> Formal Verification</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="px-4 md:px-8 max-w-[1800px] mx-auto scroll-mt-24 mb-32">
+            <div class="border-t border-white/20"></div>
+            <div class="flex items-end justify-between mt-8 mb-8">
+                <h2 class="text-3xl uppercase tracking-tight font-sans font-semibold">Our Process</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-white/20 border-y border-white/20">
+                <div class="p-6 md:p-8 group hover:bg-[#111] transition-colors flex flex-col justify-between h-48 md:h-64">
+                    <span class="text-4xl opacity-20 group-hover:opacity-100 group-hover:text-[#A855F7] transition-all font-sans font-semibold">01</span>
+                    <h3 class="text-sm font-semibold uppercase tracking-tight font-sans">Discovery &amp; Strategy</h3>
+                </div>
+                <div class="p-6 md:p-8 group hover:bg-[#111] transition-colors flex flex-col justify-between h-48 md:h-64">
+                    <span class="text-4xl opacity-20 group-hover:opacity-100 group-hover:text-[#A855F7] transition-all font-sans font-semibold">02</span>
+                    <h3 class="text-sm font-semibold uppercase tracking-tight font-sans">Protocol Design</h3>
+                </div>
+                <div class="p-6 md:p-8 group hover:bg-[#111] transition-colors flex flex-col justify-between h-48 md:h-64">
+                    <span class="text-4xl opacity-20 group-hover:opacity-100 group-hover:text-[#A855F7] transition-all font-sans font-semibold">03</span>
+                    <h3 class="text-sm font-semibold uppercase tracking-tight font-sans">Agent &amp; Contract Build</h3>
+                </div>
+                <div class="p-6 md:p-8 group hover:bg-[#111] transition-colors flex flex-col justify-between h-48 md:h-64">
+                    <span class="text-4xl opacity-20 group-hover:opacity-100 group-hover:text-[#A855F7] transition-all font-sans font-semibold">04</span>
+                    <h3 class="text-sm font-semibold uppercase tracking-tight font-sans">Audit &amp; Testing</h3>
+                </div>
+                <div class="p-6 md:p-8 group hover:bg-[#111] transition-colors flex flex-col justify-between h-48 md:h-64">
+                    <span class="text-4xl opacity-20 group-hover:opacity-100 group-hover:text-[#A855F7] transition-all font-sans font-semibold">05</span>
+                    <h3 class="text-sm font-semibold uppercase tracking-tight font-sans">Mainnet Launch</h3>
+                </div>
+                <div class="p-6 md:p-8 group hover:bg-[#111] transition-colors flex flex-col justify-between h-48 md:h-64">
+                    <span class="text-4xl opacity-20 group-hover:opacity-100 group-hover:text-[#A855F7] transition-all font-sans font-semibold">06</span>
+                    <h3 class="text-sm font-semibold uppercase tracking-tight font-sans">Monitor &amp; Iterate</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us & Who We Work With -->
+        <section id="why-us" class="px-4 md:px-8 max-w-[1800px] mx-auto scroll-mt-24 mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+
+                <div class="">
+                    <h2 class="text-3xl uppercase tracking-tight border-b border-white/10 pb-4 mb-8 font-sans font-semibold">Why Choose Us</h2>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <iconify-icon icon="solar:atom-linear" stroke-width="1.5" class="text-3xl text-[#A855F7]"></iconify-icon>
+                            <div>
+                                <h4 class="font-semibold uppercase text-sm mb-1 tracking-tight font-sans">AI-Native Architecture</h4>
+                                <p class="text-xs text-gray-400 font-sans">We build autonomous agents that think, learn, and execute trustlessly on-chain — not bolted-on chatbots.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <iconify-icon icon="solar:shield-check-linear" stroke-width="1.5" class="text-3xl text-[#A855F7]"></iconify-icon>
+                            <div>
+                                <h4 class="font-semibold uppercase text-sm mb-1 tracking-tight font-sans">Battle-Tested Contracts</h4>
+                                <p class="text-xs text-gray-400 font-sans">Audited Solidity, Rust, and Move. Multi-chain deployments from Ethereum L2s to Solana to Base.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <iconify-icon icon="solar:rocket-linear" stroke-width="1.5" class="text-3xl text-[#A855F7]"></iconify-icon>
+                            <div>
+                                <h4 class="font-semibold uppercase text-sm mb-1 tracking-tight font-sans">Frontier Tech Stack</h4>
+                                <p class="text-xs text-gray-400 font-sans">LLM + ZK + L2 + restaking. We ship what's working in 2026 — not the last cycle's narrative.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#111] border border-white/10 p-8 md:p-12 rounded-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-[#A855F7]/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
+                    <h2 class="text-2xl uppercase tracking-tight mb-8 relative z-10 font-sans font-semibold">Who We Work With</h2>
+                    <div class="flex flex-wrap gap-3 relative z-10">
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">DeFi Protocols</span>
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">AI Startups</span>
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">Crypto Funds</span>
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">DAOs</span>
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">Web3 Gaming</span>
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">L2 / Rollups</span>
+                        <span class="text-xs border border-white/20 px-4 py-2 rounded-full hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-default font-sans">NFT Studios</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BRAND CTA — Become a Vyner -->
+        <section id="vyner" class="px-4 md:px-8 max-w-[1800px] mx-auto mb-20">
+            <div class="relative overflow-hidden bg-gradient-to-br from-[#0A0A0A] via-[#0A0A0A] to-[#A855F7]/5 border border-[#A855F7]/30 rounded-sm p-10 md:p-20">
+
+                <!-- Animated glow blobs -->
+                <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-[#A855F7]/20 rounded-full blur-[120px] animate-pulse"></div>
+                <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-[#7C3AED]/20 rounded-full blur-[120px] animate-pulse" style="animation-delay: -2s;"></div>
+
+                <div class="relative flex flex-col items-center text-center">
+
+                    <!-- Logo with orbiting dots + glow -->
+                    <div class="relative mb-10 w-44 h-44 md:w-60 md:h-60 flex items-center justify-center">
+                        <!-- Solid white glow halo (layered for solid effect) -->
+                        <div class="absolute inset-0 bg-white blur-[50px] rounded-full brand-glow"></div>
+                        <div class="absolute inset-2 bg-white blur-[20px] rounded-full"></div>
+                        <!-- Orbiting dots -->
+                        <div class="absolute inset-0 hidden md:block">
+                            <div class="orbit-dot"></div>
+                            <div class="orbit-dot d2"></div>
+                            <div class="orbit-dot d3"></div>
+                        </div>
+                        <!-- Logo -->
+                        <img src="logo.png" alt="Blockvyn Logo" class="relative w-full h-full object-contain brand-float drop-shadow-[0_0_40px_rgba(255,255,255,0.9)]">
+                    </div>
+
+                    <!-- Eyebrow badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#A855F7]/30 bg-[#A855F7]/5 mb-6">
+                        <span class="w-2 h-2 bg-[#A855F7] rounded-full animate-pulse"></span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-[#A855F7] font-sans font-semibold">Build · Verify · Launch</span>
+                    </div>
+
+                    <!-- Brand wordmark -->
+                    <h2 class="text-6xl md:text-8xl lg:text-9xl uppercase tracking-tight font-sans font-semibold leading-none mb-8">
+                        <span class="text-white">Block</span><span class="text-shimmer">vyn</span>
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="max-w-2xl text-base md:text-lg text-gray-300 mb-3 leading-relaxed font-sans">
+                        Stop shipping promises. Start shipping <span class="text-[#A855F7] font-semibold">proof</span>.
+                    </p>
+                    <p class="max-w-2xl text-xs md:text-sm text-gray-500 mb-10 leading-relaxed font-sans">
+                        Blockvyn is the trust layer for autonomous AI agents and battle-tested smart contracts —<br class="hidden md:block">
+                        built by <span class="text-[#A855F7] font-semibold">Vyners</span>, for <span class="text-[#A855F7] font-semibold">Vyners</span>. The future ships verified.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-3 items-center mb-12">
+                        <a href="https://t.me/blockvyn" target="_blank" class="group bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-white font-bold text-sm px-8 py-4 rounded-full hover:shadow-[0_0_40px_rgba(168,85,247,0.7)] transition-all uppercase tracking-wide font-sans flex items-center gap-3">
+                            <iconify-icon icon="solar:star-bold" class="text-lg group-hover:rotate-180 transition-transform duration-500"></iconify-icon>
+                            Become a Vyner
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                        <a href="launch-agent.html" class="group text-xs border border-[#A855F7]/40 bg-[#A855F7]/5 text-[#A855F7] px-6 py-4 rounded-full hover:bg-[#A855F7] hover:text-black transition-colors uppercase tracking-wide font-sans flex items-center gap-2">
+                            <iconify-icon icon="solar:rocket-bold"></iconify-icon>
+                            Launch Your Agent
+                        </a>
+                        <a href="whitepaper.html" class="text-xs border border-white/20 px-6 py-4 rounded-full hover:bg-white hover:text-black transition-colors uppercase tracking-wide font-sans flex items-center gap-2">
+                            <iconify-icon icon="solar:document-text-linear"></iconify-icon>
+                            Whitepaper
+                        </a>
+                    </div>
+
+                    <!-- Stats strip -->
+                    <div class="grid grid-cols-3 gap-4 md:gap-12 w-full max-w-2xl border-t border-white/10 pt-8">
+                        <div>
+                            <div class="text-2xl md:text-4xl font-bold text-[#A855F7] font-sans">1,000+</div>
+                            <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1 font-sans">Future Vyners</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl md:text-4xl font-bold text-[#A855F7] font-sans">5</div>
+                            <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1 font-sans">Core Services</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl md:text-4xl font-bold text-[#A855F7] font-sans">29.05</div>
+                            <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1 font-sans">TGE Day</div>
+                        </div>
+                    </div>
+
+                    <!-- Social row -->
+                    <div class="flex items-center gap-3 mt-10 pt-6 w-full justify-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gray-500 font-sans">Find your tribe →</span>
+                        <a href="https://x.com/blockvyn" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] hover:scale-110 transition-all">
+                            <iconify-icon icon="simple-icons:x" class="text-xs"></iconify-icon>
+                        </a>
+                        <a href="https://github.com/blockvyn" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] hover:scale-110 transition-all">
+                            <iconify-icon icon="simple-icons:github" class="text-sm"></iconify-icon>
+                        </a>
+                        <a href="https://t.me/blockvyn" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] hover:scale-110 transition-all">
+                            <iconify-icon icon="simple-icons:telegram" class="text-sm"></iconify-icon>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Booking Section & Footer -->
+        <section id="contact" class="px-4 md:px-8 max-w-[1800px] mx-auto pb-12 scroll-mt-24">
+            <div class="bg-[#0A0A0A] border border-white/10 rounded-sm p-8 md:p-16 relative overflow-hidden flex flex-col md:flex-row gap-12 md:gap-24">
+
+                <!-- Left -->
+                <div class="flex-1 relative z-10 flex flex-col justify-between">
+                    <div class="">
+                        <div class="text-xs font-semibold uppercase tracking-widest mb-4 border-b border-white/20 inline-block pb-1 text-[#A855F7] font-sans">Let's Build Together</div>
+                        <h2 class="text-4xl md:text-6xl uppercase leading-[1.1] tracking-tight mb-6 font-sans font-semibold">
+                            Deploy Your<br>Agent On-Chain
+                        </h2>
+                        <p class="text-sm text-gray-400 mb-8 max-w-md leading-relaxed font-sans">
+                            Book your consultation now and let Blockvyn handle your AI agent development, smart contracts, and Web3 infrastructure end-to-end.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <a href="https://x.com/blockvyn" target="_blank" class="inline-flex items-center gap-4 text-base hover:text-[#A855F7] transition-colors font-sans">
+                            <span class="w-10 h-10 border border-[#A855F7]/30 rounded-sm flex items-center justify-center">
+                                <iconify-icon icon="simple-icons:x" class="text-sm text-[#A855F7]"></iconify-icon>
+                            </span>
+                            @blockvyn
+                        </a>
+                        <br>
+                        <a href="https://github.com/blockvyn" target="_blank" class="inline-flex items-center gap-4 text-base hover:text-[#A855F7] transition-colors font-sans">
+                            <span class="w-10 h-10 border border-[#A855F7]/30 rounded-sm flex items-center justify-center">
+                                <iconify-icon icon="simple-icons:github" class="text-lg text-[#A855F7]"></iconify-icon>
+                            </span>
+                            github.com/blockvyn
+                        </a>
+                        <br>
+                        <a href="https://t.me/blockvyn" target="_blank" class="inline-flex items-center gap-4 text-base hover:text-[#A855F7] transition-colors font-sans">
+                            <span class="w-10 h-10 border border-[#A855F7]/30 rounded-sm flex items-center justify-center">
+                                <iconify-icon icon="simple-icons:telegram" class="text-lg text-[#A855F7]"></iconify-icon>
+                            </span>
+                            t.me/blockvyn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="flex-1 relative z-10">
+                    <form onsubmit="event.preventDefault();" class="space-y-8 bg-[#050505] p-8 border border-white/10 rounded-sm shadow-2xl">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase text-gray-500 font-semibold tracking-wider font-sans">Name</label>
+                                <input type="text" placeholder="Satoshi N." class="w-full bg-transparent border-b border-white/20 py-2 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase text-gray-500 font-semibold tracking-wider font-sans">Email / Telegram</label>
+                                <input type="text" placeholder="gm@yourdao.xyz" class="w-full bg-transparent border-b border-white/20 py-2 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase text-gray-500 font-semibold tracking-wider font-sans">Wallet (optional)</label>
+                                <input type="text" placeholder="0x... / .eth / .sol" class="w-full bg-transparent border-b border-white/20 py-2 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-white placeholder-gray-700">
+                            </div>
+                            <div class="space-y-2 relative group cursor-pointer">
+                                <label class="text-xs uppercase text-gray-500 font-semibold tracking-wider font-sans">Service Type</label>
+                                <select class="w-full bg-transparent border-b border-white/20 py-2 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors text-gray-300 appearance-none cursor-pointer">
+                                    <option value="" disabled="" selected="" class="bg-[#0A0A0A] font-sans">Select service...</option>
+                                    <option value="agent" class="bg-[#0A0A0A] font-sans">AI Agent Development</option>
+                                    <option value="contract" class="bg-[#0A0A0A] font-sans">Smart Contract &amp; DeFi</option>
+                                    <option value="intel" class="bg-[#0A0A0A] font-sans">On-Chain Intelligence</option>
+                                    <option value="infra" class="bg-[#0A0A0A] font-sans">Web3 Infrastructure</option>
+                                    <option value="audit" class="bg-[#0A0A0A] font-sans">Security &amp; Audit</option>
+                                </select>
+                                <div class="absolute right-0 bottom-3 pointer-events-none">
+                                    <iconify-icon icon="solar:alt-arrow-down-linear" class="text-gray-500"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase text-gray-500 font-semibold tracking-wider font-sans">Project Brief</label>
+                            <textarea rows="3" placeholder="Tell us about your protocol, agent idea, or chain target..." class="w-full bg-transparent border-b border-white/20 py-2 focus:border-[#A855F7] outline-none font-mono text-sm transition-colors resize-none text-white placeholder-gray-700"></textarea>
+                        </div>
+
+                        <button class="w-full bg-[#A855F7] text-black font-semibold text-sm px-8 py-4 rounded-full hover:bg-white transition-colors flex items-center justify-center gap-2 uppercase tracking-wide font-sans">
+                            Send Brief <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="text-lg"></iconify-icon>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <footer class="mt-16 flex flex-col md:flex-row justify-between items-start border-t border-white/10 pt-8 gap-8">
+                <!-- LEFT: Brand + Description + Social -->
+                <div class="flex flex-col gap-4 max-w-sm">
+                    <a href="#" class="text-xl tracking-tight uppercase font-sans font-semibold">Blockvyn</a>
+                    <p class="leading-relaxed text-xs text-gray-500 font-mono">
+                        AI-Native Web3 Engineering. We build autonomous agents and battle-tested smart contracts that ship to mainnet.
+                    </p>
+                    <div class="flex gap-3 text-gray-500 mt-2">
+                        <a href="https://x.com/blockvyn" target="_blank" class="w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all">
+                            <iconify-icon icon="simple-icons:x" class="text-xs"></iconify-icon>
+                        </a>
+                        <a href="https://github.com/blockvyn" target="_blank" class="w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all">
+                            <iconify-icon icon="simple-icons:github" class="text-sm"></iconify-icon>
+                        </a>
+                        <a href="https://t.me/blockvyn" target="_blank" class="w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center hover:bg-[#A855F7] hover:text-black hover:border-[#A855F7] transition-all">
+                            <iconify-icon icon="simple-icons:telegram" class="text-sm"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Quick Links + Resources -->
+                <div class="grid grid-cols-2 gap-x-12 gap-y-4 text-xs text-gray-400 font-mono uppercase md:text-right">
+                    <div class="flex flex-col gap-2 md:items-end">
+                        <span class="text-white font-semibold mb-1 font-sans">Quick Links</span>
+                        <a href="#launch" class="hover:text-[#A855F7] font-sans">Launch</a>
+                        <a href="#services" class="hover:text-[#A855F7] font-sans">Services</a>
+                        <a href="#process" class="hover:text-[#A855F7] font-sans">Process</a>
+                        <a href="#why-us" class="hover:text-[#A855F7] font-sans">Why Us</a>
+                    </div>
+                    <div class="flex flex-col gap-2 md:items-end">
+                        <span class="text-white font-semibold mb-1 font-sans">Resources</span>
+                        <a href="whitepaper.html" class="hover:text-[#A855F7] font-sans">Whitepaper</a>
+                        <a href="login.html" class="hover:text-[#A855F7] font-sans">Login</a>
+                        <a href="dashboard.html" class="hover:text-[#A855F7] font-sans">Dashboard</a>
+                        <a href="launch-agent.html" class="hover:text-[#A855F7] font-sans">Agent Studio</a>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- COPYRIGHT BOTTOM BAR -->
+    <div class="relative z-10 bg-black border-t border-white/5 py-5 px-4 md:px-8">
+        <div class="max-w-[1800px] mx-auto text-center text-[10px] text-gray-500 font-mono uppercase tracking-widest font-sans">
+            © 2026 Blockvyn. All Rights Reserved.
+        </div>
+    </div>
+
+</body></html>
